@@ -13,7 +13,7 @@ export default function Home() {
           <img src="/logo.svg" alt="" width="34" height="34" />
           <span>Fuel Up</span>
         </div>
-        <span className="greeting">{first ? `Hi, ${first} 👋` : 'Fuel, delivered.'}</span>
+        {first && <span className="greeting">Hi, {first} 👋</span>}
       </header>
 
       <HeroCarousel />
@@ -42,19 +42,12 @@ export default function Home() {
       </div>
 
       <Link to="/directions" className="direction-card">
-        <img src="/images/directions.svg" alt="" width="64" height="64" />
-        <div>
+        <div className="direction-card-text">
           <strong>Directions &amp; Live Location</strong>
           <span>Free GPS tracking — share your location with someone you know and get directions to each other.</span>
         </div>
         <span className="chev">›</span>
       </Link>
-
-      <section className="info-strip">
-        <div><b>⛽</b><span>Petrol, diesel, kerosene &amp; gas</span></div>
-        <div><b>📍</b><span>Accurate GPS drop-off</span></div>
-        <div><b>💬</b><span>Chat with support 24/7</span></div>
-      </section>
     </div>
   )
 }
