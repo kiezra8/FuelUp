@@ -32,7 +32,7 @@ function Shell() {
           <Route path="/signin" element={<SignIn />} />
           <Route path="/become-agent" element={<BecomeAgent />} />
           <Route path="/account" element={<RequireAuth><Account /></RequireAuth>} />
-          <Route path="/directions" element={<RequireAuth><Directions /></RequireAuth>} />
+          <Route path="/directions" element={<Directions />} />
           <Route path="/admin" element={<RequireAuth role="admin"><AdminDashboard /></RequireAuth>} />
           <Route path="/agent" element={<RequireAuth role="agent"><AgentDashboard /></RequireAuth>} />
           <Route path="*" element={<Navigate to="/" replace />} />

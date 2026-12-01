@@ -44,7 +44,7 @@ export default function Home() {
       <Link to="/directions" className="direction-card">
         <div className="direction-card-text">
           <strong>Directions &amp; Live Location</strong>
-          <span>Free GPS tracking — share your location with someone you know and get directions to each other.</span>
+          <span>Free GPS — find your way and share your live location.</span>
         </div>
         <span className="chev">›</span>
       </Link>

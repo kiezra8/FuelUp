@@ -254,6 +254,23 @@ textarea { resize: vertical; }
 .direction-card-text span { font-size: 0.82rem; opacity: 0.92; }
 .direction-card .chev { position: relative; font-size: 2.2rem; line-height: 1; color: #fff; }
 
+/* Home fits on exactly one screen — no scrolling. The hero and the two cards share the free height. */
+.content:has(> .home) { padding-bottom: calc(var(--nav-h) + var(--safe-b)); }
+.home { height: calc(100dvh - var(--nav-h) - var(--safe-b)); padding: 12px 14px; gap: 10px; overflow: hidden; }
+.home > * { flex-shrink: 0; }
+.home > .hero { flex: 1 1 0; min-height: 0; }
+.home > .role-banner { padding: 10px 14px; font-size: 0.9rem; }
+.home > .action-grid { flex: 1.1 1 0; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+.home .action-card { min-height: 0; }
+.home .action-card img { aspect-ratio: auto; flex: 1 1 0; min-height: 0; height: 0; }
+.home .action-card-text { padding: 8px 12px 10px; }
+.home > .direction-card { min-height: 0; height: clamp(84px, 13dvh, 130px); padding: 12px 16px; }
+.home .hero-words { font-size: clamp(1.2rem, 5.6vw, 1.8rem); bottom: 9%; }
+.home .hero-pin { font-size: clamp(30px, 6dvh, 44px); }
+@media (max-height: 640px) {
+  .home .action-card-text span, .home .direction-card-text span { display: none; }
+}
+
 /* ---------- bottom nav ---------- */
 .bottom-nav {
   position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 560px;
@@ -392,6 +409,8 @@ textarea { resize: vertical; }
 .thread-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-size: 0.72rem; color: var(--muted); }
 
 /* directions */
+.search-row { display: flex; gap: 8px; padding: 10px; }
+.search-row .input { flex: 1; min-width: 0; }
 .share-toggle { display: flex; align-items: center; gap: 12px; }
 .share-toggle.on { border-color: #a7f3d0; background: #f0fdf7; }
 .request-row { padding: 6px 0; flex-wrap: wrap; }
@@ -455,16 +474,21 @@ textarea { resize: vertical; }
   .nav-item:last-child { background: linear-gradient(135deg, var(--brand-2), var(--brand)); color: #fff; margin-left: 8px; }
   .nav-item:last-child:hover { color: #fff; filter: brightness(1.05); }
 
-  /* Home: brand is in the nav already */
-  .home .top-bar .brand { display: none; }
-  .home .top-bar { justify-content: flex-end; }
-  .home { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; align-items: start; }
-  .home > .top-bar, .home > .role-banner { grid-column: 1 / -1; }
-  .home > .hero { grid-row: span 2; min-height: 460px; }
+  /* Home: one screen, hero on the left, cards on the right (brand is in the nav already) */
+  .content:has(> .home) { padding-bottom: 0; }
+  .home .top-bar { display: none; }
+  .home {
+    display: grid; height: calc(100dvh - var(--nav-h)); padding: 24px;
+    grid-template-columns: 1.15fr 1fr; grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: "hero banner" "hero cards" "hero dir"; column-gap: 22px; row-gap: 0;
+  }
+  .home > .hero { grid-area: hero; }
+  .home > .role-banner { grid-area: banner; margin-bottom: 18px; }
+  .home > .action-grid { grid-area: cards; margin-bottom: 18px; }
+  .home > .direction-card { grid-area: dir; height: clamp(110px, 20dvh, 160px); }
   .home .hero-words { font-size: 2.6rem; }
   .home .hero-pin { font-size: 56px; }
   .action-grid { gap: 18px; }
-  .action-card img { aspect-ratio: 4 / 3; }
   .action-card:hover, .direction-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(255, 90, 0, 0.16); }
   .direction-card { transition: transform 0.15s, box-shadow 0.15s; }
 
@@ -472,7 +496,6 @@ textarea { resize: vertical; }
   .page:not(.home):not(.admin) > * {
     width: 100%; max-width: 760px; margin-left: auto; margin-right: auto;
   }
-  .home { grid-auto-flow: dense; }
 
   /* Chat fills the space under the top bar */
   .chat-page { height: calc(100dvh - var(--nav-h)); padding: 20px 24px; }

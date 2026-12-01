@@ -109,6 +109,25 @@ export async function fetchRoute(from, to, signal) {
   }
 }
 
+/** Search places by name (OpenStreetMap Nominatim), biased towards the user's position. */
+export async function searchPlaces(query, near) {
+  const q = query.trim()
+  if (!q) return []
+  try {
+    let url = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&q=${encodeURIComponent(q)}`
+    if (near) {
+      const d = 0.5 // ~50 km box around the user, preferred but not strict
+      url += `&viewbox=${near.lng - d},${near.lat + d},${near.lng + d},${near.lat - d}`
+    }
+    const res = await fetch(url, { headers: { Accept: 'application/json' } })
+    if (!res.ok) return []
+    const data = await res.json()
+    return data.map((p) => ({ name: p.display_name, lat: Number(p.lat), lng: Number(p.lon) }))
+  } catch {
+    return []
+  }
+}
+
 /** Human-readable address for a coordinate (OpenStreetMap Nominatim). */
 export async function reverseGeocode(lat, lng) {
   try {
