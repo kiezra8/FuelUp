@@ -43,10 +43,13 @@ export default function Home() {
 
       <Link to="/directions" className="direction-card">
         <div className="direction-card-text">
+          <span className="live-badge"><i /> LIVE GPS · FREE</span>
           <strong>Directions &amp; Live Location</strong>
-          <span>Free GPS — find your way and share your live location.</span>
+          <span>Find your way and share your live location.</span>
         </div>
-        <span className="chev">›</span>
+        <span className="dc-go" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M3 11l19-9-9 19-2-8z" /></svg>
+        </span>
       </Link>
     </div>
   )

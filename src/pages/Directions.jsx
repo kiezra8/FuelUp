@@ -16,6 +16,16 @@ export default function Directions() {
   return user ? <ContactsDirections /> : <GuestDirections />
 }
 
+function DirectionsBanner({ text }) {
+  return (
+    <header className="dir-banner">
+      <span className="live-badge"><i /> LIVE GPS · FREE</span>
+      <h1>Directions &amp; Live Location</h1>
+      <p>{text}</p>
+    </header>
+  )
+}
+
 /* ------------------------------------------------------------------ */
 /* No account: free GPS, directions to any place, share a location link */
 /* ------------------------------------------------------------------ */
@@ -89,8 +99,7 @@ function GuestDirections() {
 
   return (
     <div className="page">
-      <h1 className="page-title">Directions</h1>
-      <p className="muted small">Free GPS — no account needed. Search a place or tap the map to get directions from where you are.</p>
+      <DirectionsBanner text="Free GPS — no account needed. Search a place or tap the map to get directions from where you are." />
 
       <form className="card search-row" onSubmit={search}>
         <input className="input" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Where to? e.g. Kampala Road, Shell Kololo" />
@@ -288,8 +297,7 @@ function ContactsDirections() {
 
   return (
     <div className="page">
-      <h1 className="page-title">Directions</h1>
-      <p className="muted small">Free GPS tracking: share your live location with people you know who have a Fuel Up account, and get directions to each other.</p>
+      <DirectionsBanner text="Share your live location with people you know and get directions to each other — free." />
 
       <div className={`card share-toggle ${live.sharing ? 'on' : ''}`}>
         <div className="grow">
