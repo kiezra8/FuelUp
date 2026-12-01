@@ -17,6 +17,10 @@ export default function BottomNav() {
 
   return (
     <nav className="bottom-nav" aria-label="Main">
+      <NavLink to="/" className="nav-brand" aria-label="Fuel Up home">
+        <img src="/logo.svg" alt="" width="34" height="34" />
+        <span>Fuel Up</span>
+      </NavLink>
       {items.map(({ to, label, icon: Icon, end, badge }) => (
         <NavLink key={label} to={to} end={end} className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
           <span className="nav-icon">

@@ -30,11 +30,20 @@ export default defineConfig(({ mode }) => ({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,jpg,ico,woff2}'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         navigateFallback: '/index.html',
         importScripts: ['/sw-notify.js'],
         runtimeCaching: [
+          {
+            urlPattern: /^https:\/\/img\.magnific\.com\/.*/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'hero-image',
+              expiration: { maxEntries: 5, maxAgeSeconds: 60 * 60 * 24 * 60 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
           {
             urlPattern: /^https:\/\/[abc]\.tile\.openstreetmap\.org\/.*/i,
             handler: 'CacheFirst',

@@ -26,14 +26,14 @@ export default function Home() {
 
       <div className="action-grid">
         <Link to="/orders?tab=new" className="action-card">
-          <img src="/images/order.svg" alt="Fuel pump and delivery motorcycle" />
+          <img src="/images/order.jpg" alt="Fuel pump and delivery motorcycle" />
           <div className="action-card-text">
             <strong>Order</strong>
             <span>Get fuel delivered to you</span>
           </div>
         </Link>
         <Link to="/tracking" className="action-card">
-          <img src="/images/track.svg" alt="Map with a live delivery route" />
+          <img src="/images/track.jpg" alt="Map with a live delivery route" />
           <div className="action-card-text">
             <strong>Track delivery</strong>
             <span>See your agent live on the map</span>

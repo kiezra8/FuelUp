@@ -32,12 +32,14 @@ $$;
 create or replace function public.handle_new_user()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
-  insert into public.profiles (id, email, full_name, phone)
+  insert into public.profiles (id, email, full_name, phone, role)
   values (
     new.id,
     new.email,
     coalesce(new.raw_user_meta_data ->> 'full_name', ''),
-    coalesce(new.raw_user_meta_data ->> 'phone', '')
+    coalesce(new.raw_user_meta_data ->> 'phone', ''),
+    -- The owner's e-mail always becomes admin automatically.
+    case when lower(new.email) = 'kisakyeisraelezra08@gmail.com' then 'admin' else 'customer' end
   )
   on conflict (id) do nothing;
   return new;
@@ -631,9 +633,8 @@ alter table public.live_locations replica identity full;
 alter table public.location_shares replica identity full;
 
 -- =====================================================================
--- MAKE YOURSELF ADMIN
--- 1. Create your account in the app (Sign in → Create account).
--- 2. Replace the e-mail below with yours and run just this line:
---
---    update public.profiles set role = 'admin' where email = 'you@example.com';
+-- ADMIN: kisakyeisraelezra08@gmail.com
+-- New sign-ups with this e-mail become admin automatically (see handle_new_user).
+-- This line also upgrades the account if it was created before this script ran.
 -- =====================================================================
+update public.profiles set role = 'admin' where lower(email) = 'kisakyeisraelezra08@gmail.com';

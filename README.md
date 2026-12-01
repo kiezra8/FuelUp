@@ -14,7 +14,7 @@ A PWA (React + Vite) where people order fuel for their car, motorcycle, home or 
 ## 2. Make yourself admin
 
 1. Run the app, open **Sign in → Create account**, and register.
-2. In the SQL editor run (with your e-mail):
+2. The schema makes **kisakyeisraelezra08@gmail.com** admin automatically. To add another admin, run:
    ```sql
    update public.profiles set role = 'admin' where email = 'you@example.com';
    ```
