@@ -36,15 +36,6 @@ export default defineConfig(({ mode }) => ({
         importScripts: ['/sw-notify.js'],
         runtimeCaching: [
           {
-            urlPattern: /^https:\/\/img\.magnific\.com\/.*/i,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'hero-image',
-              expiration: { maxEntries: 5, maxAgeSeconds: 60 * 60 * 24 * 60 },
-              cacheableResponse: { statuses: [0, 200] },
-            },
-          },
-          {
             urlPattern: /^https:\/\/[abc]\.tile\.openstreetmap\.org\/.*/i,
             handler: 'CacheFirst',
             options: {

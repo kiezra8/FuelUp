@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import SpinningGlobe from './SpinningGlobe'
 
-const GLOBE_IMG =
-  'https://img.magnific.com/premium-photo/global-communication-network-connection-with-glowing-lines-earth-globe-01_1134661-62913.jpg?semt=ais_hybrid&w=740&q=80'
+// Looping spinning-Earth video (poster shows instantly while it loads)
+const GLOBE_VIDEO = '/images/earth.mp4'
+const GLOBE_POSTER = '/images/earth-cover.jpg'
 
 /**
- * "4D" hero: the globe photo fills the whole card and spins (time), sitting in a
+ * "4D" hero: the spinning-Earth video fills the whole card, sitting in a
  * 3D scene with depth layers that tilt with the mouse or the phone's motion.
  */
 export default function HeroCarousel() {
@@ -17,8 +18,8 @@ export default function HeroCarousel() {
     if (!el) return undefined
     const setTilt = (x, y) => {
       // x, y in -1..1
-      el.style.setProperty('--ry', `${(x * 10).toFixed(2)}deg`)
-      el.style.setProperty('--rx', `${(-y * 8).toFixed(2)}deg`)
+      el.style.setProperty('--ry', `${(x * 6).toFixed(2)}deg`)
+      el.style.setProperty('--rx', `${(-y * 5).toFixed(2)}deg`)
     }
     const onMove = (e) => {
       const r = el.getBoundingClientRect()
@@ -47,19 +48,21 @@ export default function HeroCarousel() {
             <SpinningGlobe size={240} />
           </div>
         ) : (
-          <img
+          <video
             className="hero-bg"
-            src={GLOBE_IMG}
-            alt="Earth connected by glowing GPS network lines"
+            src={GLOBE_VIDEO}
+            poster={GLOBE_POSTER}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            disablePictureInPicture
+            aria-label="Spinning glowing Earth"
             onError={() => setImgFailed(true)}
           />
         )}
         <div className="hero-shade" />
-        <div className="hero-rings" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </div>
         <div className="hero-sparks" aria-hidden="true">
           {Array.from({ length: 14 }, (_, i) => (
             <b key={i} style={{ '--i': i, left: `${10 + i * 6}%`, top: `${15 + ((i * 37) % 60)}%` }} />
