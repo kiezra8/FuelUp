@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <rect width="320" height="200" fill="#e9f4ec"/>
+  <!-- map blocks -->
+  <g fill="#d3e8d8">
+    <rect x="10" y="12" width="70" height="50" rx="6"/>
+    <rect x="96" y="12" width="90" height="50" rx="6"/>
+    <rect x="202" y="12" width="108" height="50" rx="6"/>
+    <rect x="10" y="78" width="70" height="52" rx="6"/>
+    <rect x="96" y="78" width="90" height="52" rx="6"/>
+    <rect x="202" y="78" width="108" height="52" rx="6"/>
+    <rect x="10" y="146" width="70" height="44" rx="6"/>
+    <rect x="96" y="146" width="90" height="44" rx="6"/>
+    <rect x="202" y="146" width="108" height="44" rx="6"/>
+  </g>
+  <rect x="150" y="90" width="30" height="34" rx="6" fill="#b8dcc1"/>
+  <!-- route -->
+  <path d="M40 170 V138 H88 V70 H194 V40 H262" fill="none" stroke="#ff5a00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 12"/>
+  <path d="M40 170 V138 H88 V70 H140" fill="none" stroke="#ff5a00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- start -->
+  <circle cx="40" cy="170" r="9" fill="#fff" stroke="#ff5a00" stroke-width="5"/>
+  <!-- truck dot -->
+  <circle cx="140" cy="70" r="18" fill="#ff5a00" opacity=".2"/>
+  <circle cx="140" cy="70" r="10" fill="#ff5a00" stroke="#fff" stroke-width="3"/>
+  <!-- destination pin -->
+  <path d="M262 8c-14 0-24 10-24 23 0 17 24 37 24 37s24-20 24-37c0-13-10-23-24-23z" fill="#1d2b53"/>
+  <circle cx="262" cy="31" r="9" fill="#fff"/>
+</svg>
