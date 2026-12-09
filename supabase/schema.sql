@@ -612,12 +612,60 @@ grant select, insert, update, delete on
   to authenticated;
 
 -- ---------------------------------------------------------------------
+-- SITE IMAGES (home page pictures the admin can change)
+-- slot: 'carousel' (several, ordered by position), 'order', 'track', 'directions' (one each).
+-- A slot with no row shows the app's built-in picture.
+-- ---------------------------------------------------------------------
+create table if not exists public.site_images (
+  id            uuid primary key default gen_random_uuid(),
+  slot          text not null check (slot in ('carousel', 'order', 'track', 'directions')),
+  image_url     text not null check (length(image_url) between 1 and 2000),
+  storage_path  text,
+  position      integer not null default 0,
+  created_at    timestamptz not null default now()
+);
+create index if not exists site_images_slot_idx on public.site_images (slot, position);
+
+-- Start the carousel with the two built-in photos (only if it has none yet).
+insert into public.site_images (slot, image_url, position)
+select v.slot, v.url, v.pos
+from (values ('carousel', '/images/slide1.jpg', 0), ('carousel', '/images/slide2.jpg', 1)) as v(slot, url, pos)
+where not exists (select 1 from public.site_images where slot = 'carousel');
+
+alter table public.site_images enable row level security;
+drop policy if exists "site images read" on public.site_images;
+create policy "site images read" on public.site_images for select to anon, authenticated using (true);
+drop policy if exists "site images admin write" on public.site_images;
+create policy "site images admin write" on public.site_images for all to authenticated
+  using (public.is_admin()) with check (public.is_admin());
+grant select on public.site_images to anon, authenticated;
+grant insert, update, delete on public.site_images to authenticated;
+
+-- Public storage bucket for the uploaded pictures; only admins can upload or delete.
+insert into storage.buckets (id, name, public)
+values ('site-images', 'site-images', true)
+on conflict (id) do update set public = true;
+
+drop policy if exists "site images files read" on storage.objects;
+create policy "site images files read" on storage.objects for select to anon, authenticated
+  using (bucket_id = 'site-images');
+drop policy if exists "site images files admin insert" on storage.objects;
+create policy "site images files admin insert" on storage.objects for insert to authenticated
+  with check (bucket_id = 'site-images' and public.is_admin());
+drop policy if exists "site images files admin update" on storage.objects;
+create policy "site images files admin update" on storage.objects for update to authenticated
+  using (bucket_id = 'site-images' and public.is_admin()) with check (bucket_id = 'site-images' and public.is_admin());
+drop policy if exists "site images files admin delete" on storage.objects;
+create policy "site images files admin delete" on storage.objects for delete to authenticated
+  using (bucket_id = 'site-images' and public.is_admin());
+
+-- ---------------------------------------------------------------------
 -- REALTIME
 -- ---------------------------------------------------------------------
 do $$
 declare t text;
 begin
-  foreach t in array array['orders', 'messages', 'location_shares', 'live_locations', 'agent_applications'] loop
+  foreach t in array array['orders', 'messages', 'location_shares', 'live_locations', 'agent_applications', 'site_images'] loop
     if not exists (
       select 1 from pg_publication_tables
       where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = t

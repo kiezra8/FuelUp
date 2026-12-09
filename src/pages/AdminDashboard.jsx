@@ -5,6 +5,7 @@ import { ACTIVE_STATUSES, CATEGORY_LABEL, PAYMENT_LABEL, dateTime, money, timeAg
 import { BaseMap, FitPoints, InvalidateSize, PointMarker, icons } from '../components/MapParts'
 import { StatusPill } from '../components/OrderCard'
 import AdminInbox from '../components/AdminInbox'
+import SiteImagesAdmin from '../components/SiteImagesAdmin'
 import { Loader } from '../components/RequireAuth'
 import { useRealtime } from '../context/RealtimeContext'
 
@@ -14,6 +15,7 @@ const TABS = [
   { id: 'applications', label: 'Applications' },
   { id: 'inbox', label: 'Inbox' },
   { id: 'prices', label: 'Prices' },
+  { id: 'images', label: 'Images' },
 ]
 
 const ORDER_SELECT =
@@ -50,6 +52,7 @@ export default function AdminDashboard() {
       )}
       {tab === 'inbox' && <AdminInbox />}
       {tab === 'prices' && <PricesAdmin />}
+      {tab === 'images' && <SiteImagesAdmin />}
     </div>
   )
 }

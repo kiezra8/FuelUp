@@ -17,6 +17,9 @@ export function errText(error) {
   if (/relation .* does not exist|Could not find the table|schema cache/i.test(msg)) {
     return 'The database is not set up yet. Run supabase/schema.sql in the Supabase SQL editor.'
   }
+  if (/Bucket not found/i.test(msg)) {
+    return 'Picture storage is not set up yet. Run supabase/schema.sql in the Supabase SQL editor.'
+  }
   if (/Invalid login credentials/i.test(msg)) return 'Wrong e-mail or password.'
   if (/Email not confirmed/i.test(msg)) return 'Please confirm your e-mail first (check your inbox).'
   return msg

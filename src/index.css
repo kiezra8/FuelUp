@@ -1,4 +1,4 @@
-﻿:root {
+:root {
   --brand: #ff5a00;
   --brand-2: #ff8a00;
   --ink: #1b1d2a;
@@ -143,135 +143,62 @@ textarea { resize: vertical; }
 .brand { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 1.35rem; letter-spacing: -0.02em; }
 .greeting { font-weight: 600; color: #7a5a44; font-size: 0.95rem; }
 
-/* ----- 4D hero: full-cover spinning globe photo in a tilting 3D scene ----- */
+/* ----- Hero: clean two-photo carousel ----- */
 .hero {
-  --rx: 0deg; --ry: 0deg;
-  position: relative; border-radius: 26px; overflow: hidden; color: #fff; min-height: 340px;
-  background: #050b1f; perspective: 900px; isolation: isolate; contain: paint;
-  clip-path: inset(0 round 26px);
-  box-shadow: 0 18px 40px rgba(7, 13, 36, 0.35), 0 0 0 1px rgba(96, 165, 250, 0.25);
+  position: relative; border-radius: 26px; overflow: hidden; min-height: 300px; color: #fff;
+  background: #1b1d2a; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.16);
 }
-.hero-scene {
-  position: absolute; inset: -3%; transform-style: preserve-3d;
-  transform: rotateX(var(--rx)) rotateY(var(--ry));
-  transition: transform 0.25s ease-out;
-  animation: hero-sway 9s ease-in-out infinite;
-}
-@keyframes hero-sway {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 -6px; }
-}
-/* The spinning-Earth video always fills the whole card */
-.hero-bg {
-  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
-  object-fit: cover; object-position: 50% 48%;
-  filter: saturate(1.2) contrast(1.05); pointer-events: none;
-}
-.hero-fallback { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 45%, #12306b, #050b1f 70%); }
-.hero-shade {
-  position: absolute; inset: 0; transform: translateZ(0);
-  background:
-    radial-gradient(ellipse at 50% 45%, transparent 30%, rgba(5, 11, 31, 0.55) 80%),
-    linear-gradient(180deg, rgba(5, 11, 31, 0) 50%, rgba(5, 11, 31, 0.85) 100%);
-}
-.hero-sparks { position: absolute; inset: 0; transform: translateZ(50px); pointer-events: none; }
-.hero-sparks b {
-  position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #fff;
-  box-shadow: 0 0 10px 2px rgba(147, 197, 253, 0.9);
-  animation: hero-float calc(5s + var(--i) * 0.4s) ease-in-out infinite; animation-delay: calc(var(--i) * -0.7s);
-}
-.hero-sparks b:nth-child(3n) { background: #ffb15c; box-shadow: 0 0 10px 2px rgba(255, 138, 0, 0.9); }
-@keyframes hero-float {
-  0%, 100% { translate: 0 0; opacity: 0.2; }
-  50% { translate: 0 -26px; opacity: 1; }
-}
-/* Glossy 3D map pin; its tip sits on the globe point, with a ground shadow and a GPS pulse */
-.hero-pin {
-  position: absolute; left: 50%; top: 46%; font-size: 44px; width: 1.15em; height: 1.5em;
-  translate: -50% -100%; transform: translateZ(80px);
-}
-.hero-pin-icon {
-  position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;
-  transform-origin: 50% 100%; animation: hero-bounce 2.2s ease-in-out infinite;
-  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 14px rgba(255, 60, 60, 0.45));
-}
-.hero-pin-shadow {
-  position: absolute; left: 50%; bottom: -0.08em; width: 0.7em; height: 0.18em; translate: -50% 0;
-  border-radius: 50%; background: radial-gradient(rgba(0, 0, 0, 0.65), transparent 70%);
-  animation: hero-shadow 2.2s ease-in-out infinite;
-}
-.hero-pin-pulse {
-  position: absolute; left: 50%; bottom: -0.25em; width: 1.6em; height: 0.55em; translate: -50% 0;
-  border-radius: 50%; border: 2px solid rgba(255, 70, 70, 0.9); box-shadow: 0 0 12px rgba(255, 70, 70, 0.7);
-  animation: hero-gps 2.2s ease-out infinite;
-}
-@keyframes hero-shadow { 0%, 100% { scale: 1; opacity: 0.9; } 50% { scale: 0.6; opacity: 0.45; } }
-@keyframes hero-gps { 0% { scale: 0.2; opacity: 1; } 100% { scale: 1.6; opacity: 0; } }
-@keyframes hero-bounce { 0%, 100% { translate: 0 0; } 50% { translate: 0 -0.3em; } }
+.hero-track { position: absolute; inset: 0; display: flex; transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1); }
+.hero-slide-img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; }
 .hero-words {
-  position: absolute; left: 0; right: 0; bottom: 12%; margin: 0; text-align: center;
-  transform: translateZ(110px); font-size: 1.8rem; font-weight: 900; letter-spacing: 0.06em;
-  background: linear-gradient(90deg, #ffffff, #ffd2a8 50%, #ff8a00);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.7));
+  position: absolute; left: 16px; bottom: 14px; right: 90px; margin: 0; text-align: left;
+  font-size: 1.05rem; font-weight: 800; letter-spacing: 0.02em; color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7), 0 2px 12px rgba(0, 0, 0, 0.5);
 }
-.hero-words span { margin: 0 10px; color: #ff8a00; -webkit-text-fill-color: #ff8a00; }
-@media (prefers-reduced-motion: reduce) {
-  .hero-scene, .hero-sparks b, .hero-pin-icon, .hero-pin-shadow, .hero-pin-pulse { animation-duration: 120s; }
+.hero-dots { position: absolute; right: 16px; bottom: 19px; display: flex; gap: 6px; }
+.hero-dots button {
+  width: 8px; height: 8px; border-radius: 99px; border: none; padding: 0; cursor: pointer;
+  background: rgba(255, 255, 255, 0.6); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4); transition: width 0.3s;
 }
-
-/* SpinningGlobe (fallback if the photo can't load) */
-.globe-wrap { position: relative; filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35)); }
-.globe-wrap canvas { display: block; position: relative; z-index: 1; }
-.globe-orbit {
-  position: absolute; inset: -14px; border-radius: 50%; border: 2px dashed rgba(255, 255, 255, 0.45);
-  animation: spin 14s linear infinite; z-index: 0;
-}
-.globe-satellite {
-  position: absolute; z-index: 2; left: 50%; top: 50%; width: 0; height: 0; font-size: 22px;
-  animation: orbit 6s linear infinite;
-}
-@keyframes orbit {
-  from { transform: rotate(0deg) translateX(126px) rotate(0deg); }
-  to { transform: rotate(360deg) translateX(126px) rotate(-360deg); }
-}
+.hero-dots button.active { width: 24px; background: #fff; }
+@media (prefers-reduced-motion: reduce) { .hero-track { transition: none; } }
 
 .role-banner {
   display: block; padding: 14px 16px; border-radius: 16px; background: #1b1d2a; color: #fff;
   font-weight: 700; text-decoration: none;
 }
 
-/* Order / Track cards: image fills the card, words right below it */
+/* Order / Track cards: clear photo card, words underneath (no overlay) */
 .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.action-card {
-  border-radius: 20px; overflow: hidden; text-decoration: none; color: #fff;
-  background: linear-gradient(135deg, var(--brand-2), var(--brand));
-  box-shadow: 0 8px 22px rgba(255, 90, 0, 0.22); transition: transform 0.15s, box-shadow 0.15s;
-  display: flex; flex-direction: column;
-}
+.action-card { display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: var(--ink); transition: transform 0.15s; }
 .action-card:active { transform: scale(0.97); }
-.action-card img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; flex: 1; }
-.action-card-text { padding: 10px 14px 12px; display: flex; flex-direction: column; gap: 1px; }
-.action-card-text strong { font-size: 1.15rem; }
-.action-card-text span { font-size: 0.78rem; opacity: 0.92; }
+.action-card img {
+  display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14); transition: box-shadow 0.15s;
+}
+.action-card-text { padding: 0 4px; display: flex; flex-direction: column; gap: 1px; }
+.action-card-text strong { font-size: 1.1rem; font-weight: 800; }
+.action-card-text span { font-size: 0.8rem; color: var(--muted); }
 
-/* Directions card: animated night-city map with a live route */
-.direction-card {
-  position: relative; display: flex; align-items: flex-end; gap: 14px; min-height: 150px; padding: 18px;
-  border-radius: 22px; overflow: hidden; color: #fff; text-decoration: none; cursor: pointer; isolation: isolate;
-  background: url('/images/directions-bg.svg') 70% 32% / cover no-repeat, #0b1f4d;
-  box-shadow: 0 12px 28px rgba(11, 31, 77, 0.4), inset 0 0 0 1px rgba(147, 197, 253, 0.25);
-  transition: transform 0.15s, box-shadow 0.15s;
-}
-.direction-card::before {
-  content: ''; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(90deg, rgba(6, 13, 38, 0.92) 0%, rgba(6, 13, 38, 0.55) 45%, rgba(6, 13, 38, 0) 75%),
-    linear-gradient(0deg, rgba(6, 13, 38, 0.55) 0%, rgba(6, 13, 38, 0) 55%);
-}
+/* Directions card: clear map image card, words underneath (no overlay) */
+.direction-card { display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: var(--ink); transition: transform 0.15s; }
 .direction-card:active { transform: scale(0.98); }
-.direction-card-text { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; align-items: flex-start; }
-.direction-card-text strong { font-size: 1.18rem; font-weight: 800; letter-spacing: -0.01em; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5); }
-.direction-card-text > span:last-child { font-size: 0.82rem; opacity: 0.9; }
+.direction-card-img {
+  width: 100%; height: 130px; border-radius: 20px;
+  background: url('/images/directions-bg.svg') 70% 22% / cover no-repeat, #0b1f4d;
+  box-shadow: 0 8px 20px rgba(11, 31, 77, 0.25); transition: box-shadow 0.15s;
+}
+.direction-card-row { display: flex; align-items: center; gap: 12px; padding: 0 4px; }
+.direction-card-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.direction-card-text strong { font-size: 1.1rem; font-weight: 800; }
+.direction-card-text span { font-size: 0.8rem; color: var(--muted); }
+.dc-go {
+  flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; color: #fff;
+  background: linear-gradient(135deg, var(--brand-2), var(--brand)); box-shadow: 0 4px 12px rgba(255, 90, 0, 0.35);
+}
+
+/* Live badge (Directions page banner) */
 .live-badge {
   display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px;
   font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; color: #fff;
@@ -280,12 +207,6 @@ textarea { resize: vertical; }
 }
 .live-badge i { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); animation: live-dot 1.6s infinite; }
 @keyframes live-dot { 0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); } 70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); } 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); } }
-.dc-go {
-  position: relative; flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center; color: #fff;
-  background: linear-gradient(135deg, var(--brand-2), var(--brand));
-  box-shadow: 0 6px 18px rgba(255, 90, 0, 0.5), 0 0 0 4px rgba(255, 255, 255, 0.12);
-}
 
 /* Directions page banner (same art as the home card) */
 .dir-banner {
@@ -302,21 +223,18 @@ textarea { resize: vertical; }
 .dir-banner h1 { margin: 0; font-size: 1.45rem; font-weight: 900; letter-spacing: -0.01em; }
 .dir-banner p { margin: 0; font-size: 0.86rem; opacity: 0.9; max-width: 420px; }
 
-/* Home fits on exactly one screen â€” no scrolling. The hero and the two cards share the free height. */
+/* Home fits on exactly one screen (no scrolling). The carousel and the two cards share the free height. */
 .content:has(> .home) { padding-bottom: calc(var(--nav-h) + var(--safe-b)); }
-.home { height: calc(100dvh - var(--nav-h) - var(--safe-b)); padding: 12px 14px; gap: 10px; overflow: hidden; }
+.home { height: calc(100dvh - var(--nav-h) - var(--safe-b)); padding: 12px 14px; gap: 12px; overflow: hidden; }
 .home > * { flex-shrink: 0; }
 .home > .hero { flex: 1 1 0; min-height: 0; }
 .home > .role-banner { padding: 10px 14px; font-size: 0.9rem; }
 .home > .action-grid { flex: 1.1 1 0; min-height: 0; grid-template-rows: minmax(0, 1fr); }
 .home .action-card { min-height: 0; }
 .home .action-card img { aspect-ratio: auto; flex: 1 1 0; min-height: 0; height: 0; }
-.home .action-card-text { padding: 8px 12px 10px; }
-.home > .direction-card { min-height: 0; height: clamp(98px, 15dvh, 140px); padding: 12px 14px 12px 16px; }
-.home .hero-words { font-size: clamp(1.2rem, 5.6vw, 1.8rem); bottom: 9%; }
-.home .hero-pin { font-size: clamp(38px, 7dvh, 54px); }
+.home .direction-card-img { height: clamp(60px, 10dvh, 110px); }
 @media (max-height: 640px) {
-  .home .action-card-text span, .home .direction-card-text > span:last-child { display: none; }
+  .home .action-card-text span, .home .direction-card-text span { display: none; }
 }
 
 /* ---------- bottom nav ---------- */
@@ -483,6 +401,19 @@ textarea { resize: vertical; }
 .price-row label { display: flex; flex-direction: column; gap: 4px; font-size: 0.72rem; color: var(--muted); font-weight: 600; }
 .price-row input { padding: 9px 10px; }
 
+/* admin → images */
+.img-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.img-tile { position: relative; display: flex; flex-direction: column; gap: 6px; }
+.img-tile img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); background: #f3ece6; }
+.img-num {
+  position: absolute; top: 6px; left: 6px; min-width: 24px; height: 24px; border-radius: 99px; padding: 0 6px;
+  background: rgba(0, 0, 0, 0.65); color: #fff; font-size: 0.75rem; font-weight: 700; display: flex; align-items: center; justify-content: center;
+}
+.img-actions { display: flex; gap: 4px; }
+.img-actions .btn { flex: 1; padding: 6px 4px; }
+.img-preview { width: 160px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); background: #0b1f4d; }
+.img-preview.wide { width: 100%; max-width: 420px; aspect-ratio: 16 / 6; }
+
 .leaflet-container { font: inherit; }
 
 .nav-brand { display: none; }
@@ -533,12 +464,13 @@ textarea { resize: vertical; }
   .home > .hero { grid-area: hero; }
   .home > .role-banner { grid-area: banner; margin-bottom: 18px; }
   .home > .action-grid { grid-area: cards; margin-bottom: 18px; }
-  .home > .direction-card { grid-area: dir; height: clamp(110px, 20dvh, 160px); }
-  .home .hero-words { font-size: 2.6rem; }
-  .home .hero-pin { font-size: 72px; }
+  .home > .direction-card { grid-area: dir; }
+  .home .direction-card-img { height: clamp(90px, 16dvh, 150px); }
+  .home .hero-words { font-size: 1.35rem; left: 22px; bottom: 20px; }
+  .home .hero-dots { right: 22px; bottom: 26px; }
   .action-grid { gap: 18px; }
-  .action-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(255, 90, 0, 0.16); }
-  .direction-card:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(11, 31, 77, 0.5), inset 0 0 0 1px rgba(147, 197, 253, 0.4); }
+  .action-card:hover, .direction-card:hover { transform: translateY(-3px); }
+  .action-card:hover img, .direction-card:hover .direction-card-img { box-shadow: 0 14px 28px rgba(0, 0, 0, 0.2); }
   .dir-banner { min-height: 190px; padding: 28px; }
   .dir-banner h1 { font-size: 1.9rem; }
 
