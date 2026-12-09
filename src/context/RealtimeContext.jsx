@@ -4,7 +4,7 @@ import { useAuth } from './AuthContext'
 import { alertUser, askNotificationPermissionOnFirstTap } from '../lib/notify'
 import { STATUS_LABEL } from '../lib/format'
 
-const RealtimeContext = createContext({ unread: 0, refreshUnread: () => {} })
+const RealtimeContext = createContext({ unread: 0, refreshUnread: () => {}, newOrders: 0 })
 
 /**
  * Global listener: loud alerts for new chat messages (everyone), new orders (admin),
@@ -13,6 +13,7 @@ const RealtimeContext = createContext({ unread: 0, refreshUnread: () => {} })
 export function RealtimeProvider({ children }) {
   const { user, profile } = useAuth()
   const [unread, setUnread] = useState(0)
+  const [newOrders, setNewOrders] = useState(0) // admin: orders waiting for an agent
   const roleRef = useRef(null)
   roleRef.current = profile?.role ?? null
 
@@ -28,6 +29,20 @@ export function RealtimeProvider({ children }) {
   useEffect(() => {
     refreshUnread()
   }, [refreshUnread, profile?.role])
+
+  const isAdminRole = profile?.role === 'admin'
+  const refreshNewOrders = useCallback(async () => {
+    if (!user || !isAdminRole) {
+      setNewOrders(0)
+      return
+    }
+    const { count, error } = await supabase.from('orders').select('id', { count: 'exact', head: true }).eq('status', 'pending')
+    if (!error) setNewOrders(count || 0)
+  }, [user, isAdminRole])
+
+  useEffect(() => {
+    refreshNewOrders()
+  }, [refreshNewOrders])
 
   // Signed-in users: ask for notification permission on their first tap, so chat alerts reach them outside the app too.
   useEffect(() => (user ? askNotificationPermissionOnFirstTap() : undefined), [user])
@@ -67,9 +82,13 @@ export function RealtimeProvider({ children }) {
         alertUser({
           title: `⛽ New order #${o.order_no}`,
           body: `${o.quantity} × ${o.fuel_type} — tap to assign an agent`,
-          url: '/admin',
+          url: '/orders?tab=new',
           kind: 'order',
         })
+        refreshNewOrders()
+      })
+      channel.on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'orders' }, (payload) => {
+        if (payload.old?.status !== payload.new?.status) refreshNewOrders()
       })
       channel.on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'agent_applications' }, (payload) => {
         alertUser({
@@ -125,9 +144,9 @@ export function RealtimeProvider({ children }) {
     return () => {
       supabase.removeChannel(channel)
     }
-  }, [user, profile, refreshUnread])
+  }, [user, profile, refreshUnread, refreshNewOrders])
 
-  const value = useMemo(() => ({ unread, refreshUnread }), [unread, refreshUnread])
+  const value = useMemo(() => ({ unread, refreshUnread, newOrders }), [unread, refreshUnread, newOrders])
   return <RealtimeContext.Provider value={value}>{children}</RealtimeContext.Provider>
 }
 

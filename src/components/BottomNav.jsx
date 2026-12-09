@@ -6,11 +6,11 @@ import { ChatIcon, HomeIcon, OrdersIcon, TrackIcon, UserIcon } from './Icons'
 
 export default function BottomNav() {
   const { user } = useAuth()
-  const { unread } = useRealtime()
+  const { unread, newOrders } = useRealtime()
 
   const items = [
     { to: '/', label: 'Home', icon: HomeIcon, end: true },
-    { to: '/orders', label: 'Orders', icon: OrdersIcon },
+    { to: '/orders', label: 'Orders', icon: OrdersIcon, badge: newOrders },
     { to: '/tracking', label: 'Tracking', icon: TrackIcon },
     { to: '/chat', label: 'Chat', icon: ChatIcon, badge: unread },
     { to: user ? '/account' : '/signin', label: user ? 'Account' : 'Sign in', icon: UserIcon },

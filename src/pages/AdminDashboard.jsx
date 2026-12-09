@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { supabase, errText } from '../lib/supabase'
-import { ACTIVE_STATUSES, CATEGORY_LABEL, PAYMENT_LABEL, dateTime, money, timeAgo } from '../lib/format'
+import { ACTIVE_STATUSES, CLOSED_STATUSES, CATEGORY_LABEL, PAYMENT_LABEL, dateTime, money, timeAgo } from '../lib/format'
 import { BaseMap, FitPoints, InvalidateSize, PointMarker, icons } from '../components/MapParts'
 import { StatusPill } from '../components/OrderCard'
 import AdminInbox from '../components/AdminInbox'
@@ -60,10 +60,13 @@ export default function AdminDashboard() {
 /* ------------------------------------------------------------------ */
 /* ORDERS                                                              */
 /* ------------------------------------------------------------------ */
-function OrdersAdmin() {
+// Used by the dashboard (own filter chips) and by the Orders page, which passes `view`:
+// 'pending' (new, waiting for an agent) · 'in_progress' (assigned / on the way / arrived) · 'closed' (delivered / cancelled).
+export function OrdersAdmin({ view }) {
   const [orders, setOrders] = useState(null)
   const [agents, setAgents] = useState([])
-  const [filter, setFilter] = useState('active')
+  const [chipFilter, setFilter] = useState('active')
+  const filter = view || chipFilter
   const [error, setError] = useState('')
   const [choice, setChoice] = useState({})
   const [showMap, setShowMap] = useState(true)
@@ -71,6 +74,8 @@ function OrdersAdmin() {
   const load = useCallback(async () => {
     let q = supabase.from('orders').select(ORDER_SELECT).order('created_at', { ascending: false }).limit(300)
     if (filter === 'active') q = q.in('status', ACTIVE_STATUSES)
+    else if (filter === 'in_progress') q = q.in('status', ACTIVE_STATUSES.filter((st) => st !== 'pending'))
+    else if (filter === 'closed') q = q.in('status', CLOSED_STATUSES)
     else if (filter !== 'all') q = q.eq('status', filter)
     const { data, error: e } = await q
     if (e) setError(errText(e))
@@ -155,7 +160,7 @@ function OrdersAdmin() {
       )}
 
       <div className="chips">
-        {[
+        {!view && [
           ['active', 'Active'],
           ['pending', 'Unassigned'],
           ['delivered', 'Delivered'],

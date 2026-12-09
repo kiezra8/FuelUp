@@ -8,6 +8,7 @@ import {
   BaseMap, ClickToPlace, DraggableMarker, FlyTo, InvalidateSize, PointMarker, icons, DEFAULT_CENTER,
 } from '../components/MapParts'
 import OrderCard from '../components/OrderCard'
+import { OrdersAdmin } from './AdminDashboard'
 import { Loader } from '../components/RequireAuth'
 import { CrosshairIcon } from '../components/Icons'
 
@@ -17,10 +18,34 @@ const TABS = [
   { id: 'previous', label: 'Previous' },
 ]
 
+// The admin receives customers' orders here: new ones to assign, ones on delivery, and finished ones.
+const ADMIN_TABS = [
+  { id: 'new', label: 'New orders', view: 'pending' },
+  { id: 'pending', label: 'Pending', view: 'in_progress' },
+  { id: 'previous', label: 'Previous', view: 'closed' },
+]
+
 export default function Orders() {
   const [params, setParams] = useSearchParams()
   const tab = TABS.some((t) => t.id === params.get('tab')) ? params.get('tab') : 'new'
-  const { user, loading } = useAuth()
+  const { user, loading, isAdmin } = useAuth()
+
+  if (!loading && user && isAdmin) {
+    const current = ADMIN_TABS.find((t) => t.id === tab)
+    return (
+      <div className="page admin">
+        <h1 className="page-title">Customer orders</h1>
+        <div className="tabs">
+          {ADMIN_TABS.map((t) => (
+            <button key={t.id} className={tab === t.id ? 'active' : ''} onClick={() => setParams({ tab: t.id })}>
+              {t.label}
+            </button>
+          ))}
+        </div>
+        <OrdersAdmin key={current.view} view={current.view} />
+      </div>
+    )
+  }
 
   return (
     <div className="page">
