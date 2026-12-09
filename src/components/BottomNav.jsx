@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useRealtime } from '../context/RealtimeContext'
+import InstallButton from './InstallButton'
 import { ChatIcon, HomeIcon, OrdersIcon, TrackIcon, UserIcon } from './Icons'
 
 export default function BottomNav() {
@@ -18,9 +19,10 @@ export default function BottomNav() {
   return (
     <nav className="bottom-nav" aria-label="Main">
       <NavLink to="/" className="nav-brand" aria-label="Fuel Up home">
-        <img src="/logo.svg" alt="" width="34" height="34" />
+        <img src="/logo.png" alt="" width="34" height="34" />
         <span>Fuel Up</span>
       </NavLink>
+      <InstallButton className="nav-install" />
       {items.map(({ to, label, icon: Icon, end, badge }) => (
         <NavLink key={label} to={to} end={end} className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
           <span className="nav-icon">

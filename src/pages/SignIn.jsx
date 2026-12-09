@@ -66,7 +66,7 @@ export default function SignIn() {
   return (
     <div className="page auth-page">
       <div className="auth-logo">
-        <img src="/logo.svg" alt="" width="72" height="72" />
+        <img src="/logo.png" alt="" width="72" height="72" />
         <h1>Fuel Up</h1>
         <p className="muted">Fuel delivered to wherever you are.</p>
       </div>

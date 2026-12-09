@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import HeroCarousel from '../components/HeroCarousel'
+import InstallButton from '../components/InstallButton'
 import { useAuth } from '../context/AuthContext'
 import { DEFAULT_IMAGES, useSiteImages } from '../lib/siteImages'
 
@@ -13,10 +14,13 @@ export default function Home() {
     <div className="page home">
       <header className="top-bar">
         <div className="brand">
-          <img src="/logo.svg" alt="" width="34" height="34" />
+          <img src="/logo.png" alt="" width="34" height="34" />
           <span>Fuel Up</span>
         </div>
-        {first && <span className="greeting">Hi, {first} 👋</span>}
+        <div className="top-bar-end">
+          <InstallButton className="top-install" />
+          {first && <span className="greeting">Hi, {first} 👋</span>}
+        </div>
       </header>
 
       <HeroCarousel />

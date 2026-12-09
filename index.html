@@ -2,18 +2,100 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Fuel Up — Fuel Delivery to Your Car, Motorcycle &amp; Home</title>
+    <meta name="description" content="Order petrol, diesel and gas delivered to your car, motorcycle, home or business with Fuel Up — track your fuel delivery live on the map and chat with support." />
+    <meta name="keywords" content="fuel delivery, petrol delivery, diesel delivery, fuel delivery Kampala, fuel delivery Uganda, order fuel online, fuel near me, motorcycle fuel delivery, generator fuel delivery, gas delivery, Fuel Up" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content="Fuel Up" />
+    <meta name="application-name" content="Fuel Up" />
     <meta name="theme-color" content="#ff6a00" />
-    <meta name="description" content="Fuel Up — fuel delivered to your car, motorcycle or home, tracked live." />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="geo.region" content="UG" />
+    <meta name="geo.placename" content="Kampala" />
+    <!--seo:head-->
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/pwa-64x64.png" type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Fuel Up" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <title>Fuel Up</title>
+
+    <!-- Social sharing (WhatsApp, Facebook, X, LinkedIn) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Fuel Up" />
+    <meta property="og:locale" content="en_UG" />
+    <meta property="og:title" content="Fuel Up — Fuel Delivery to Your Car, Motorcycle &amp; Home" />
+    <meta property="og:description" content="Order petrol and diesel delivered to you, track it live on the map and chat with support." />
+    <meta property="og:image" content="%SITE_URL%/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Fuel Up — fuel delivered to you" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Fuel Up — Fuel Delivery to Your Car, Motorcycle &amp; Home" />
+    <meta name="twitter:description" content="Order petrol and diesel delivered to you, track it live on the map and chat with support." />
+    <meta name="twitter:image" content="%SITE_URL%/og-image.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "%SITE_URL%/#organization",
+            "name": "Fuel Up",
+            "url": "%SITE_URL%/",
+            "logo": "%SITE_URL%/pwa-512x512.png"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "%SITE_URL%/#website",
+            "name": "Fuel Up",
+            "url": "%SITE_URL%/",
+            "inLanguage": "en",
+            "publisher": { "@id": "%SITE_URL%/#organization" }
+          },
+          {
+            "@type": "Service",
+            "name": "Fuel delivery",
+            "serviceType": "On-demand fuel delivery",
+            "description": "Petrol and diesel delivered to cars, motorcycles, homes, generators and businesses, with live GPS tracking.",
+            "provider": { "@id": "%SITE_URL%/#organization" },
+            "areaServed": [
+              { "@type": "City", "name": "Kampala" },
+              { "@type": "Country", "name": "Uganda" }
+            ],
+            "url": "%SITE_URL%/orders"
+          },
+          {
+            "@type": "WebApplication",
+            "name": "Fuel Up",
+            "url": "%SITE_URL%/",
+            "applicationCategory": "TravelApplication",
+            "operatingSystem": "Android, iOS, Windows, macOS",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "UGX" }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Shown to search engines and before the app loads; React replaces it. -->
+      <main style="max-width:640px;margin:0 auto;padding:32px 20px;font-family:system-ui,sans-serif;color:#1b1d2a">
+        <h1>Fuel Up — fuel delivered to your car, motorcycle and home</h1>
+        <p>Order petrol or diesel online and a Fuel Agent brings it to you. Track your delivery live on the map, chat with support, and get free GPS directions and live location sharing.</p>
+        <ul>
+          <li><a href="/orders">Order fuel delivery</a></li>
+          <li><a href="/tracking">Track your delivery</a></li>
+          <li><a href="/directions">Free GPS directions &amp; live location</a></li>
+          <li><a href="/become-agent">Become a Fuel Agent</a></li>
+        </ul>
+      </main>
+    </div>
+    <noscript>Fuel Up needs JavaScript turned on to order and track fuel deliveries.</noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

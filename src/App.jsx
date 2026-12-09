@@ -3,6 +3,8 @@ import { AuthProvider, useAuth } from './context/AuthContext'
 import { RealtimeProvider } from './context/RealtimeContext'
 import { LiveShareProvider } from './context/LiveShareContext'
 import BottomNav from './components/BottomNav'
+import Toaster from './components/Toaster'
+import { useRouteSeo } from './lib/seo'
 import AgentBroadcaster from './components/AgentBroadcaster'
 import RequireAuth from './components/RequireAuth'
 import Home from './pages/Home'
@@ -20,6 +22,7 @@ function Shell() {
   const location = useLocation()
   const { user, isAdmin } = useAuth()
   const fullChat = location.pathname === '/chat' && Boolean(user) && !isAdmin
+  useRouteSeo(location.pathname)
   return (
     <div className={`app ${fullChat ? 'app-chat' : ''}`}>
       <main className="content">
@@ -39,6 +42,7 @@ function Shell() {
         </Routes>
       </main>
       <BottomNav />
+      <Toaster />
     </div>
   )
 }

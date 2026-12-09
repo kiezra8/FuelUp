@@ -8,7 +8,7 @@
     "dev:phone": "vite --host --mode phone",
     "build": "vite build",
     "preview": "vite preview",
-    "icons": "pwa-assets-generator --preset minimal-2023 public/logo.svg"
+    "icons": "node -e \"require('fs').copyFileSync('branding/logo-source.png','public/logo-source.png')\" && pwa-assets-generator --preset minimal-2023 public/logo-source.png && node -e \"require('fs').unlinkSync('public/logo-source.png')\""
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

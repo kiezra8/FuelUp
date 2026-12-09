@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext'
 import { useRealtime } from '../context/RealtimeContext'
 import { clock, initials } from '../lib/format'
 import { BackIcon, PhoneIcon, SendIcon } from './Icons'
+import { showToast } from '../lib/notify'
 
 function dayLabel(d) {
   const date = new Date(d)
@@ -99,6 +100,7 @@ export default function ChatThread({ threadId, title, subtitle, phone, onBack })
       const withoutTemp = prev.filter((m) => m.id !== tempId)
       return withoutTemp.some((m) => m.id === data.id) ? withoutTemp : [...withoutTemp, data]
     })
+    showToast({ title: 'Message sent', body: body.length > 80 ? `${body.slice(0, 77)}…` : body, quiet: true })
     inputRef.current?.focus()
   }
 

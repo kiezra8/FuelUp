@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { supabase } from '../lib/supabase'
 import { useAuth } from './AuthContext'
-import { alertUser } from '../lib/notify'
+import { alertUser, askNotificationPermissionOnFirstTap } from '../lib/notify'
 import { STATUS_LABEL } from '../lib/format'
 
 const RealtimeContext = createContext({ unread: 0, refreshUnread: () => {} })
@@ -29,6 +29,9 @@ export function RealtimeProvider({ children }) {
     refreshUnread()
   }, [refreshUnread, profile?.role])
 
+  // Signed-in users: ask for notification permission on their first tap, so chat alerts reach them outside the app too.
+  useEffect(() => (user ? askNotificationPermissionOnFirstTap() : undefined), [user])
+
   useEffect(() => {
     if (!user || !profile) return undefined
     const me = user.id
@@ -39,15 +42,18 @@ export function RealtimeProvider({ children }) {
     channel.on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, async (payload) => {
       const m = payload.new
       if (!m || m.sender_id === me) return
-      let from = 'Fuel Up Support'
+      let title = '💬 Fuel Up Support'
       if (roleRef.current === 'admin') {
-        const { data } = await supabase.from('profiles').select('full_name,email,role').eq('id', m.sender_id).maybeSingle()
-        if (data) from = `${data.full_name || data.email}${data.role === 'agent' ? ' (Fuel Agent)' : ''}`
-        // Another admin replied → not an incoming message for this admin.
-        if (data?.role === 'admin') return
+        // Admins are notified of every chat message: clients writing in, and other admins replying.
+        const ids = [...new Set([m.sender_id, m.thread_id])]
+        const { data } = await supabase.from('profiles').select('id,full_name,email,role').in('id', ids)
+        const byId = Object.fromEntries((data || []).map((p) => [p.id, p]))
+        const name = (p) => (p ? `${p.full_name || p.email}${p.role === 'agent' ? ' (Fuel Agent)' : ''}` : 'Someone')
+        const sender = byId[m.sender_id]
+        title = sender?.role === 'admin' ? `💬 ${name(sender)} → ${name(byId[m.thread_id])}` : `💬 ${name(sender)}`
       }
       alertUser({
-        title: `💬 ${from}`,
+        title,
         body: m.body.length > 120 ? `${m.body.slice(0, 117)}…` : m.body,
         url: roleRef.current === 'admin' ? `/chat?thread=${m.thread_id}` : '/chat',
         kind: 'message',

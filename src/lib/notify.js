@@ -115,8 +115,33 @@ export async function showSystemNotification(title, body, url = '/') {
   }
 }
 
-/** Sound + vibration + system notification together. */
+/** In-app notification banner (rendered by <Toaster />). */
+export function showToast({ title, body = '', url = null, kind = 'message', quiet = false }) {
+  window.dispatchEvent(new CustomEvent('fuelup-toast', { detail: { title, body, url, kind, quiet } }))
+}
+
+/** Sound + vibration + in-app banner + system notification together. */
 export function alertUser({ title, body, url, kind = 'message' }) {
   playAlert(kind)
+  showToast({ title, body, url, kind })
   showSystemNotification(title, body, url)
+}
+
+/**
+ * Ask signed-in users for notification permission on their first tap
+ * (browsers only show the permission prompt after a user gesture).
+ */
+export function askNotificationPermissionOnFirstTap() {
+  if (!notificationsSupported() || Notification.permission !== 'default') return () => {}
+  const ask = () => {
+    cleanup()
+    requestNotificationPermission()
+  }
+  const cleanup = () => {
+    window.removeEventListener('pointerdown', ask)
+    window.removeEventListener('keydown', ask)
+  }
+  window.addEventListener('pointerdown', ask, { once: true })
+  window.addEventListener('keydown', ask, { once: true })
+  return cleanup
 }
