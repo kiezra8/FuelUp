@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { useSiteImages } from '../lib/siteImages'
+import { DEFAULT_IMAGES, useSiteImages } from '../lib/siteImages'
+import SafeImg from './SafeImg'
 
 // Best crop for the built-in photos; uploaded photos are centred.
 const FOCUS = { '/images/slide1.jpg': '40% 50%', '/images/slide2.jpg': '62% 45%' }
@@ -34,10 +35,11 @@ export default function HeroCarousel() {
     >
       <div className="hero-track" style={{ transform: `translateX(-${active * 100}%)` }}>
         {slides.map((src, i) => (
-          <img
+          <SafeImg
             key={`${src}-${i}`}
             className="hero-slide-img"
             src={src}
+            fallback={DEFAULT_IMAGES.carousel[i % DEFAULT_IMAGES.carousel.length]}
             alt={`Fuel Up photo ${i + 1}`}
             style={{ objectPosition: FOCUS[src] || '50% 50%' }}
             aria-hidden={i !== active}

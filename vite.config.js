@@ -3,40 +3,94 @@ import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import basicSsl from '@vitejs/plugin-basic-ssl'
 
+import { FAQ, PRIVATE_PREFIXES, PUBLIC_PAGES, SITE_NAME, SITE_URL } from './src/seo-pages.js'
+
 // `npm run dev:phone` serves over HTTPS on your local network so GPS works on a phone
 // (browsers only allow geolocation on https:// or localhost).
+
 // ---------- SEO / Google Search Console ----------
-// Set these in Cloudflare (Settings → Build → Variables) or in .env:
-//   VITE_SITE_URL=https://your-domain.com             (your live address, no trailing slash)
-//   VITE_GOOGLE_SITE_VERIFICATION=xxxxxxxxxxxxxxxx    (the "content" value from Search Console's HTML-tag method)
-const PUBLIC_ROUTES = ['/', '/orders', '/tracking', '/directions', '/become-agent']
-const PRIVATE_ROUTES = ['/admin', '/agent', '/account', '/chat', '/signin', '/tracking/']
+// The site address is https://fuelupp.app (src/seo-pages.js). Optional overrides, set in
+// Cloudflare (Settings → Build → Variables) or in .env:
+//   VITE_SITE_URL=https://fuelupp.app                 (only if the address ever changes)
+//   VITE_GOOGLE_SITE_VERIFICATION=xxxxxxxxxxxxxxxx    (only for Search Console's "HTML tag" method)
+const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+
+function fillPage(html, site, path) {
+  const page = PUBLIC_PAGES[path]
+  const url = site + path
+  let ld = ''
+  if (path !== '/') {
+    ld = `<script type="application/ld+json">${JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: SITE_NAME, item: `${site}/` },
+        { '@type': 'ListItem', position: 2, name: page.name, item: url },
+      ],
+    })}</script>`
+  }
+  if (path === '/how-it-works') {
+    ld += `<script type="application/ld+json">${JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+    })}</script>`
+  }
+  return html
+    .replaceAll('%PAGE_TITLE%', esc(page.title))
+    .replaceAll('%PAGE_DESC%', esc(page.description))
+    .replaceAll('%PAGE_URL%', esc(url))
+    .replaceAll('%PAGE_H1%', esc(page.h1))
+    .replaceAll('%PAGE_INTRO%', esc(page.intro))
+    .replace('<!--seo:page-ld-->', ld)
+}
 
 function seo(env) {
-  const site = (env.VITE_SITE_URL || process.env.VITE_SITE_URL || '').trim().replace(/\/+$/, '')
+  const site = (env.VITE_SITE_URL || process.env.VITE_SITE_URL || SITE_URL).trim().replace(/\/+$/, '')
   const verification = (env.VITE_GOOGLE_SITE_VERIFICATION || process.env.VITE_GOOGLE_SITE_VERIFICATION || '').trim()
   return {
     name: 'fuelup-seo',
-    transformIndexHtml(html) {
-      const head = []
-      if (site) head.push(`<link rel="canonical" href="${site}/" />`, `<meta property="og:url" content="${site}/" />`)
-      if (verification) head.push(`<meta name="google-site-verification" content="${verification}" />`)
-      return html.replaceAll('%SITE_URL%', site).replace('<!--seo:head-->', head.join('\n    '))
+    enforce: 'post',
+    transformIndexHtml(html, ctx) {
+      const head = verification ? `<meta name="google-site-verification" content="${esc(verification)}" />` : ''
+      const out = html.replaceAll('%SITE_URL%', site).replace('<!--seo:head-->', head)
+      return ctx.server ? fillPage(out, site, '/') : out // dev server: show the home page's text
     },
-    generateBundle() {
-      const robots = ['User-agent: *', 'Allow: /', ...PRIVATE_ROUTES.map((r) => `Disallow: ${r}`)]
-      if (site) robots.push('', `Sitemap: ${site}/sitemap.xml`)
-      this.emitFile({ type: 'asset', fileName: 'robots.txt', source: robots.join('\n') + '\n' })
-      if (site) {
-        const today = new Date().toISOString().slice(0, 10)
-        const urls = PUBLIC_ROUTES.map(
-          (r) => `  <url><loc>${site}${r}</loc><lastmod>${today}</lastmod><priority>${r === '/' ? '1.0' : '0.8'}</priority></url>`,
-        )
-        const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`
-        this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: xml })
-      } else {
-        this.warn('VITE_SITE_URL is not set: sitemap.xml and canonical links were skipped.')
+    generateBundle(_, bundle) {
+      // One ready-made HTML file per public page, each with its own title, description, canonical link and text.
+      // Cloudflare serves /orders.html at /orders; all other paths still fall back to index.html (the app).
+      const template = bundle['index.html']
+      if (!template) return
+      const html = String(template.source)
+      for (const path of Object.keys(PUBLIC_PAGES)) {
+        if (path === '/') continue
+        this.emitFile({ type: 'asset', fileName: `${path.slice(1)}.html`, source: fillPage(html, site, path) })
       }
+      template.source = fillPage(html, site, '/')
+
+      const robots = ['User-agent: *', 'Allow: /', ...PRIVATE_PREFIXES.map((r) => `Disallow: ${r}`), '', `Sitemap: ${site}/sitemap.xml`]
+      this.emitFile({ type: 'asset', fileName: 'robots.txt', source: robots.join('\n') + '\n' })
+
+      const today = new Date().toISOString().slice(0, 10)
+      const urls = Object.entries(PUBLIC_PAGES).map(([path, page]) =>
+        [
+          '  <url>',
+          `    <loc>${site}${path}</loc>`,
+          `    <lastmod>${today}</lastmod>`,
+          `    <changefreq>${page.changefreq}</changefreq>`,
+          `    <priority>${page.priority}</priority>`,
+          path === '/' ? `    <image:image><image:loc>${site}/og-image.png</image:loc></image:image>` : '',
+          '  </url>',
+        ]
+          .filter(Boolean)
+          .join('\n'),
+      )
+      const xml =
+        '<?xml version="1.0" encoding="UTF-8"?>\n' +
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
+        urls.join('\n') +
+        '\n</urlset>\n'
+      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: xml })
     },
   }
 }

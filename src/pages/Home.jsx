@@ -1,6 +1,8 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import HeroCarousel from '../components/HeroCarousel'
 import InstallButton from '../components/InstallButton'
+import SafeImg from '../components/SafeImg'
 import { useAuth } from '../context/AuthContext'
 import { DEFAULT_IMAGES, useSiteImages } from '../lib/siteImages'
 
@@ -8,7 +10,19 @@ export default function Home() {
   const { profile, isAdmin, isAgent } = useAuth()
   const first = profile?.full_name?.split(' ')[0]
   const images = useSiteImages()
-  const customDirections = images.directions !== DEFAULT_IMAGES.directions
+  // Only use the admin's directions picture once it has actually loaded (no blank/broken background).
+  const [dirOk, setDirOk] = useState(null)
+  const customDirections = images.directions !== DEFAULT_IMAGES.directions && dirOk === images.directions
+  useEffect(() => {
+    if (images.directions === DEFAULT_IMAGES.directions) return undefined
+    let live = true
+    const img = new Image()
+    img.onload = () => live && setDirOk(images.directions)
+    img.src = images.directions
+    return () => {
+      live = false
+    }
+  }, [images.directions])
 
   return (
     <div className="page home">
@@ -33,14 +47,14 @@ export default function Home() {
 
       <div className="action-grid">
         <Link to="/orders?tab=new" className="action-card">
-          <img src={images.order} alt="Fuel pump and delivery motorcycle" />
+          <SafeImg src={images.order} fallback={DEFAULT_IMAGES.order} alt="Fuel pump and delivery motorcycle" />
           <div className="action-card-text">
             <strong>Order</strong>
             <span>Get fuel delivered to you</span>
           </div>
         </Link>
         <Link to="/tracking" className="action-card">
-          <img src={images.track} alt="Map with a live delivery route" />
+          <SafeImg src={images.track} fallback={DEFAULT_IMAGES.track} alt="Map with a live delivery route" />
           <div className="action-card-text">
             <strong>Track delivery</strong>
             <span>See your agent live on the map</span>

@@ -66,6 +66,9 @@ export default function Orders() {
           <Link className="btn primary" to={`/signin?next=${encodeURIComponent(`/orders?tab=${tab}`)}`}>
             Sign in / Create account
           </Link>
+          <p className="muted small">
+            <Link to="/fuel-prices">See fuel prices</Link> · <Link to="/how-it-works">How it works</Link>
+          </p>
         </div>
       ) : tab === 'new' ? (
         <NewOrder />
@@ -283,7 +286,10 @@ function NewOrder() {
       </div>
 
       <div className="card">
-        <h3>Fuel</h3>
+        <div className="row-between">
+          <h3>Fuel</h3>
+          <Link to="/fuel-prices" className="small">All prices</Link>
+        </div>
         <div className="fuel-grid">
           {prices.map((p) => (
             <button

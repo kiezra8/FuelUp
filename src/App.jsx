@@ -17,6 +17,8 @@ import Directions from './pages/Directions'
 import AdminDashboard from './pages/AdminDashboard'
 import AgentDashboard from './pages/AgentDashboard'
 import BecomeAgent from './pages/BecomeAgent'
+import FuelPrices from './pages/FuelPrices'
+import HowItWorks from './pages/HowItWorks'
 
 function Shell() {
   const location = useLocation()
@@ -34,6 +36,8 @@ function Shell() {
           <Route path="/chat" element={<Chat />} />
           <Route path="/signin" element={<SignIn />} />
           <Route path="/become-agent" element={<BecomeAgent />} />
+          <Route path="/fuel-prices" element={<FuelPrices />} />
+          <Route path="/how-it-works" element={<HowItWorks />} />
           <Route path="/account" element={<RequireAuth><Account /></RequireAuth>} />
           <Route path="/directions" element={<Directions />} />
           <Route path="/admin" element={<RequireAuth role="admin"><AdminDashboard /></RequireAuth>} />

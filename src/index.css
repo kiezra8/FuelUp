@@ -527,3 +527,15 @@ textarea { resize: vertical; }
 @media (min-width: 900px) {
   .toaster { top: calc(var(--nav-h) + 12px); left: auto; right: 20px; transform: none; }
 }
+
+/* ---------- public info pages (fuel prices, how it works) ---------- */
+.price-list, .how-steps, .faq { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.price-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.price-row h2, .how-steps h2 { font-size: 1.05rem; margin: 0 0 2px; }
+.price-row strong { font-size: 1.15rem; white-space: nowrap; }
+.how-steps li { display: flex; gap: 14px; align-items: flex-start; }
+.how-steps p, .faq p { margin: 0; }
+.how-icon { font-size: 1.6rem; line-height: 1; }
+.section-title { font-size: 1.2rem; margin: 8px 0 0; }
+.faq summary { font-weight: 700; cursor: pointer; }
+.faq details[open] summary { margin-bottom: 8px; }
