@@ -111,7 +111,7 @@ export default defineConfig(({ mode }) => ({
         categories: ['travel', 'shopping', 'utilities'],
         description: 'Order fuel delivered to your car, motorcycle or home — and track it live.',
         theme_color: '#ff6a00',
-        background_color: '#fff7f0',
+        background_color: '#ffffff',
         display: 'standalone',
         orientation: 'portrait',
         start_url: '/',

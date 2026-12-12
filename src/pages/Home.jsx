@@ -1,14 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import HeroCarousel from '../components/HeroCarousel'
-import InstallButton from '../components/InstallButton'
 import SafeImg from '../components/SafeImg'
 import { useAuth } from '../context/AuthContext'
 import { DEFAULT_IMAGES, useSiteImages } from '../lib/siteImages'
 
 export default function Home() {
-  const { profile, isAdmin, isAgent } = useAuth()
-  const first = profile?.full_name?.split(' ')[0]
+  const { isAdmin, isAgent } = useAuth()
   const images = useSiteImages()
   // Only use the admin's directions picture once it has actually loaded (no blank/broken background).
   const [dirOk, setDirOk] = useState(null)
@@ -30,10 +28,6 @@ export default function Home() {
         <div className="brand">
           <img src="/logo.png" alt="" width="34" height="34" />
           <span>Fuel Up</span>
-        </div>
-        <div className="top-bar-end">
-          <InstallButton className="top-install" />
-          {first && <span className="greeting">Hi, {first} 👋</span>}
         </div>
       </header>
 
