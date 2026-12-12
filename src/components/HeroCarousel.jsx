@@ -47,7 +47,7 @@ export default function HeroCarousel() {
           />
         ))}
       </div>
-      <h2 className="hero-words">Order. Track. Refuel.</h2>
+      <h2 className="hero-words">Order. Track. <span>Refuel.</span></h2>
       {count > 1 && (
         <div className="hero-dots">
           {slides.map((src, i) => (

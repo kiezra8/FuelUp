@@ -520,3 +520,62 @@ textarea { resize: vertical; }
 .section-title { font-size: 1.2rem; margin: 8px 0 0; }
 .faq summary { font-weight: 700; cursor: pointer; }
 .faq details[open] summary { margin-bottom: 8px; }
+
+/* ---------- gold accents (matching the logo) ---------- */
+:root {
+  --gold: #c9a227;
+  --gold-dark: #9a7212;
+  --gold-border: linear-gradient(135deg, #f6dc7e 0%, #d4a72c 45%, #a87b10 100%);
+  --gold-text: linear-gradient(135deg, #a87b10 0%, #d9ad34 40%, #f1cf63 55%, #b8860b 100%);
+}
+
+/* Buttons: gold gradient border (white or orange inside) */
+.btn {
+  border: 1.5px solid transparent;
+  background: linear-gradient(#fff, #fff) padding-box, var(--gold-border) border-box;
+  font-weight: 700; letter-spacing: 0.01em;
+}
+.btn:hover { box-shadow: 0 4px 14px rgba(201, 162, 39, 0.22); }
+.btn.ghost { background: linear-gradient(#fff, #fff) padding-box, var(--gold-border) border-box; }
+.btn.primary {
+  border: 2px solid transparent;
+  background: linear-gradient(135deg, var(--brand-2), var(--brand)) padding-box, var(--gold-border) border-box;
+  box-shadow: 0 6px 16px rgba(255, 90, 0, 0.25);
+}
+.btn.danger { border: 1.5px solid #fbc7d4; background: #fff; }
+
+/* Chips, tabs and choices */
+.chip { border: 1.5px solid transparent; background: linear-gradient(#fff, #fff) padding-box, var(--gold-border) border-box; }
+.chip.active {
+  border: 1.5px solid transparent; color: #fff;
+  background: linear-gradient(135deg, var(--brand-2), var(--brand)) padding-box, var(--gold-border) border-box;
+}
+.tabs button.active { box-shadow: inset 0 0 0 1.5px var(--gold), 0 1px 4px rgba(0, 0, 0, 0.06); }
+.fuel-option { border: 2px solid #eee6d2; background: #fff; }
+.fuel-option.active { border-color: var(--gold); background: #fffbf0; }
+.qty button { border-color: #e9d9a8; }
+
+/* Round "go" button on the Directions card */
+.dc-go { border: 2px solid transparent; background: linear-gradient(135deg, var(--brand-2), var(--brand)) padding-box, var(--gold-border) border-box; }
+
+/* The name "Fuel Up" in gold, like the logo */
+.brand span, .nav-brand span, .signin-brand {
+  background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent;
+  font-weight: 900; letter-spacing: -0.01em;
+}
+
+/* Headings: a short gold underline */
+.page-title, .section-title { letter-spacing: -0.02em; }
+.page-title::after, .section-title::after {
+  content: ''; display: block; width: 44px; height: 3px; margin-top: 8px; border-radius: 3px; background: var(--gold-border);
+}
+.action-card-text strong, .direction-card-text strong { letter-spacing: -0.01em; }
+.hero-words span { color: #f6d56b; }
+
+@media (min-width: 900px) {
+  .nav-item:last-child {
+    border: 2px solid transparent;
+    background: linear-gradient(135deg, var(--brand-2), var(--brand)) padding-box, var(--gold-border) border-box;
+  }
+  .nav-item.active { box-shadow: inset 0 0 0 1.5px var(--gold); }
+}
