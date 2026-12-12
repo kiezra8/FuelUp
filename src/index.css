@@ -511,9 +511,9 @@ textarea { resize: vertical; }
 
 /* ---------- public info pages (fuel prices, how it works) ---------- */
 .price-list, .how-steps, .faq { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.price-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.price-row h2, .how-steps h2 { font-size: 1.05rem; margin: 0 0 2px; }
-.price-row strong { font-size: 1.15rem; white-space: nowrap; }
+.price-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.price-item h2, .how-steps h2 { font-size: 1.05rem; margin: 0 0 2px; }
+.price-item strong { font-size: 1.15rem; white-space: nowrap; }
 .how-steps li { display: flex; gap: 14px; align-items: flex-start; }
 .how-steps p, .faq p { margin: 0; }
 .how-icon { font-size: 1.6rem; line-height: 1; }
@@ -579,3 +579,9 @@ textarea { resize: vertical; }
   }
   .nav-item.active { box-shadow: inset 0 0 0 1.5px var(--gold); }
 }
+
+/* Cards: a small gold border, like the logo */
+:root { --gold-line: #dcbc5a; }
+.card, .order-card, .stat, .thread-item { border: 1.5px solid var(--gold-line); }
+.hero, .action-card img, .direction-card-img { border: 1.5px solid var(--gold-line); }
+.thread-item.selected { border-color: var(--brand); }

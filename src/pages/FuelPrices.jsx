@@ -33,7 +33,7 @@ export default function FuelPrices() {
       ) : (
         <div className="price-list">
           {prices.map((p) => (
-            <div key={p.fuel_type} className="card price-row">
+            <div key={p.fuel_type} className="card price-item">
               <div>
                 <h2>{p.label}</h2>
                 <span className="muted small">Delivery fee {money(p.delivery_fee)}</span>
