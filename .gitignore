@@ -3,3 +3,8 @@ dist
 dev-dist
 *.local
 .DS_Store
+
+# Android signing keys must never be committed
+*.keystore
+*.jks
+signing-key-info.txt
