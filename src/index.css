@@ -585,3 +585,11 @@ textarea { resize: vertical; }
 .card, .order-card, .stat, .thread-item { border: 1.5px solid var(--gold-line); }
 .hero, .action-card img, .direction-card-img { border: 1.5px solid var(--gold-line); }
 .thread-item.selected { border-color: var(--brand); }
+
+/* ---------- legal pages & account deletion ---------- */
+.legal { max-width: 760px; line-height: 1.6; }
+.legal h2 { font-size: 1.1rem; margin: 10px 0 0; }
+.legal p, .legal ul, .legal ol { margin: 0; }
+.legal ul, .legal ol { padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+.danger-zone { border-color: #fbc7d4; }
+.danger-zone h3 { color: var(--danger); }

@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import basicSsl from '@vitejs/plugin-basic-ssl'
 
+import fs from 'node:fs'
 import { FAQ, PRIVATE_PREFIXES, PUBLIC_PAGES, SITE_NAME, SITE_URL } from './src/seo-pages.js'
 
 // `npm run dev:phone` serves over HTTPS on your local network so GPS works on a phone
@@ -91,6 +92,19 @@ function seo(env) {
         urls.join('\n') +
         '\n</urlset>\n'
       this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: xml })
+
+      // Google Play (Trusted Web Activity): proves the Android app and fuelupp.app belong together, so the app
+      // opens full-screen without a browser bar. Fill in play-store/android.json (see play-store/README.md).
+      const android = JSON.parse(fs.readFileSync('play-store/android.json', 'utf8'))
+      if (android.sha256CertFingerprints?.length) {
+        const links = [
+          {
+            relation: ['delegate_permission/common.handle_all_urls'],
+            target: { namespace: 'android_app', package_name: android.packageId, sha256_cert_fingerprints: android.sha256CertFingerprints },
+          },
+        ]
+        this.emitFile({ type: 'asset', fileName: '.well-known/assetlinks.json', source: JSON.stringify(links, null, 2) + '\n' })
+      }
     },
   }
 }
@@ -114,6 +128,13 @@ export default defineConfig(({ mode }) => ({
         background_color: '#ffffff',
         display: 'standalone',
         orientation: 'portrait',
+        display_override: ['standalone', 'minimal-ui'],
+        prefer_related_applications: false,
+        screenshots: [
+          { src: 'screenshots/phone-home.png', sizes: '1080x1920', type: 'image/png', form_factor: 'narrow', label: 'Order fuel and track it live' },
+          { src: 'screenshots/phone-directions.png', sizes: '1080x1920', type: 'image/png', form_factor: 'narrow', label: 'Free GPS directions and live location' },
+          { src: 'screenshots/desktop-home.png', sizes: '1920x1080', type: 'image/png', form_factor: 'wide', label: 'Fuel Up on desktop' },
+        ],
         start_url: '/',
         scope: '/',
         shortcuts: [
@@ -130,10 +151,10 @@ export default defineConfig(({ mode }) => ({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,jpg,ico,woff2}'],
-        globIgnores: ['og-image.png'],
+        globIgnores: ['og-image.png', 'screenshots/**'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         navigateFallback: '/index.html',
-        navigateFallbackDenylist: [/^\/robots\.txt$/, /^\/sitemap\.xml$/, /^\/google[\w-]*\.html$/],
+        navigateFallbackDenylist: [/^\/\.well-known\//, /^\/robots\.txt$/, /^\/sitemap\.xml$/, /^\/google[\w-]*\.html$/],
         importScripts: ['/sw-notify.js'],
         runtimeCaching: [
           {

@@ -16,6 +16,22 @@ export default function Account() {
   const [msg, setMsg] = useState('')
   const [err, setErr] = useState('')
   const [newPass, setNewPass] = useState('')
+  const [deleting, setDeleting] = useState(false)
+
+  const deleteAccount = async () => {
+    const typed = window.prompt('This permanently deletes your Fuel Up account, orders and messages.\n\nType DELETE to confirm.')
+    if (typed?.trim().toUpperCase() !== 'DELETE') return
+    setDeleting(true)
+    setErr('')
+    const { error } = await supabase.rpc('delete_my_account')
+    if (error) {
+      setDeleting(false)
+      return setErr(errText(error))
+    }
+    await signOut().catch(() => {})
+    navigate('/', { replace: true })
+    window.alert('Your Fuel Up account has been deleted.')
+  }
   const [perm, setPerm] = useState(notificationsSupported() ? Notification.permission : 'unsupported')
 
   useEffect(() => {
@@ -120,6 +136,23 @@ export default function Account() {
           Sign out
         </button>
       </div>
+
+      {profile?.role === 'customer' && (
+        <div className="card danger-zone">
+          <h3>Delete my account</h3>
+          <p className="muted small">
+            Permanently deletes your profile, orders, messages and shared locations. This cannot be undone.{' '}
+            <Link to="/delete-account">What gets deleted</Link>
+          </p>
+          <button className="btn block ghost danger" onClick={deleteAccount} disabled={deleting}>
+            {deleting ? 'Deleting…' : 'Delete my account'}
+          </button>
+        </div>
+      )}
+
+      <p className="muted small center">
+        <Link to="/privacy">Privacy Policy</Link> · <Link to="/delete-account">Delete account</Link>
+      </p>
     </div>
   )
 }

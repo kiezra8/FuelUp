@@ -4,6 +4,11 @@
 export const SITE_URL = 'https://fuelupp.app'
 export const SITE_NAME = 'Fuel Up'
 
+// Public support e-mail shown on the Privacy and Delete-account pages (Google Play needs a way to reach you).
+// Put the same address you use as the developer contact in Google Play Console, e.g. 'support@fuelupp.app'.
+export const CONTACT_EMAIL = ''
+export const POLICY_DATE = '13 December 2026'
+
 export const DEFAULT_DESCRIPTION =
   'Fuel Up delivers petrol, diesel and gas to your car, motorcycle, home or business in Kampala, Uganda. Order online, track your fuel delivery live on the map and chat with support.'
 
@@ -81,6 +86,24 @@ export const PUBLIC_PAGES = {
     intro: 'Have a motorcycle and know Kampala? Apply to deliver fuel with Fuel Up and earn on every delivery.',
     priority: '0.6',
     changefreq: 'monthly',
+  },
+  '/privacy': {
+    name: 'Privacy Policy',
+    title: 'Privacy Policy | Fuel Up',
+    description: 'How Fuel Up collects, uses and protects your information, including location, orders and messages, and how to delete your data.',
+    h1: 'Fuel Up Privacy Policy',
+    intro: 'What information Fuel Up collects, why we collect it, who we share it with, and how you can delete your account and data.',
+    priority: '0.3',
+    changefreq: 'yearly',
+  },
+  '/delete-account': {
+    name: 'Delete your account',
+    title: 'Delete Your Fuel Up Account | Fuel Up',
+    description: 'How to delete your Fuel Up account and all its data — profile, orders, messages and locations — from the app or the website.',
+    h1: 'Delete your Fuel Up account',
+    intro: 'Sign in, open your Account page and tap Delete my account. Your profile, orders, messages and shared locations are permanently deleted.',
+    priority: '0.3',
+    changefreq: 'yearly',
   },
 }
 

@@ -19,6 +19,8 @@ import AgentDashboard from './pages/AgentDashboard'
 import BecomeAgent from './pages/BecomeAgent'
 import FuelPrices from './pages/FuelPrices'
 import HowItWorks from './pages/HowItWorks'
+import Privacy from './pages/Privacy'
+import DeleteAccount from './pages/DeleteAccount'
 
 function Shell() {
   const location = useLocation()
@@ -38,6 +40,8 @@ function Shell() {
           <Route path="/become-agent" element={<BecomeAgent />} />
           <Route path="/fuel-prices" element={<FuelPrices />} />
           <Route path="/how-it-works" element={<HowItWorks />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/delete-account" element={<DeleteAccount />} />
           <Route path="/account" element={<RequireAuth><Account /></RequireAuth>} />
           <Route path="/directions" element={<Directions />} />
           <Route path="/admin" element={<RequireAuth role="admin"><AdminDashboard /></RequireAuth>} />

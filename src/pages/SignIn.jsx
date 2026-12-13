@@ -125,6 +125,8 @@ export default function SignIn() {
         Fuel Agents sign in with the e-mail and password given by the admin.
         <br />
         Want to deliver fuel? <Link to="/become-agent">Apply to be a Fuel Agent</Link>
+        <br />
+        By continuing you agree to our <Link to="/privacy">Privacy Policy</Link>.
       </p>
     </div>
   )

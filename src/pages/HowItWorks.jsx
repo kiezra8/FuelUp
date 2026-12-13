@@ -42,6 +42,9 @@ export default function HowItWorks() {
           </details>
         ))}
       </div>
+      <p className="muted small center">
+        <Link to="/privacy">Privacy Policy</Link> · <Link to="/delete-account">Delete account</Link>
+      </p>
     </div>
   )
 }

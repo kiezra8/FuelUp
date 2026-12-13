@@ -660,6 +660,35 @@ create policy "site images files admin delete" on storage.objects for delete to 
   using (bucket_id = 'site-images' and public.is_admin());
 
 -- ---------------------------------------------------------------------
+-- ACCOUNT DELETION (required by Google Play): a customer can delete their
+-- own account and all its data from Account → Delete my account.
+-- Deleting the auth user cascades to profiles → orders, messages,
+-- location shares and live locations.
+-- Fuel Agents and admins are removed by an admin instead (so active
+-- deliveries and the admin account are never left broken).
+-- ---------------------------------------------------------------------
+create or replace function public.delete_my_account()
+returns void language plpgsql security definer set search_path = public, auth as $$
+declare
+  me uuid := auth.uid();
+  my_role text;
+  my_email text;
+begin
+  if me is null then
+    raise exception 'Please sign in first.';
+  end if;
+  select role, email into my_role, my_email from public.profiles where id = me;
+  if my_role in ('agent', 'admin') then
+    raise exception 'Fuel Agent and admin accounts are removed by the Fuel Up admin. Please message support in Chat.';
+  end if;
+  delete from public.agent_applications where lower(email) = lower(coalesce(my_email, ''));
+  delete from auth.users where id = me;
+end;
+$$;
+revoke execute on function public.delete_my_account() from public, anon;
+grant execute on function public.delete_my_account() to authenticated;
+
+-- ---------------------------------------------------------------------
 -- REALTIME
 -- ---------------------------------------------------------------------
 do $$
