@@ -37,7 +37,7 @@ The website side is already done:
 
 1. Open https://www.pwabuilder.com and enter `https://fuelupp.app`. Click **Start**.
 2. Click **Package for stores**, then **Android**, then **Generate package**. Open **All settings**:
-   - **Package ID:** `app.fuelupp.twa` (must match `android.json`; it can never change after you publish)
+   - **Package ID:** `com.fuelupp.myapp` (must match `android.json`; it can never change after you publish)
    - **App name:** `Fuel Up` · **Launcher name:** `Fuel Up`
    - **App version:** `1.0.0` · **Version code:** `1`
    - **Host:** `fuelupp.app` · **Start URL:** `/`
@@ -63,7 +63,7 @@ Then edit `play-store/android.json`:
 
 ```json
 {
-  "packageId": "app.fuelupp.twa",
+  "packageId": "com.fuelupp.myapp",
   "sha256CertFingerprints": [
     "AA:BB:...:FF (upload key from PWABuilder)",
     "11:22:...:99 (app signing key from Play Console)"
