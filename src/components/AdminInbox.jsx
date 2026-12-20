@@ -4,6 +4,7 @@ import { supabase, errText } from '../lib/supabase'
 import { initials, timeAgo } from '../lib/format'
 import ChatThread from './ChatThread'
 import { Loader } from './RequireAuth'
+import { PencilIcon } from './Icons'
 
 /** Admin inbox with separate boxes for Customers and Fuel Agents. */
 export default function AdminInbox() {
@@ -89,7 +90,7 @@ export default function AdminInbox() {
         </button>
       </div>
 
-      <button className="btn block" onClick={openPicker}>✏️ New message</button>
+      <button className="btn block" onClick={openPicker}><PencilIcon width={16} height={16} /> New message</button>
 
       {picker && (
         <div className="card">

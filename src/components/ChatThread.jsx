@@ -3,7 +3,7 @@ import { supabase, errText } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
 import { useRealtime } from '../context/RealtimeContext'
 import { clock, initials } from '../lib/format'
-import { BackIcon, PhoneIcon, SendIcon } from './Icons'
+import { BackIcon, FuelIcon, PhoneIcon, SendIcon } from './Icons'
 import { showToast } from '../lib/notify'
 
 function dayLabel(d) {
@@ -117,7 +117,7 @@ export default function ChatThread({ threadId, title, subtitle, phone, onBack })
             <BackIcon />
           </button>
         )}
-        <div className="chat-avatar">{isAdmin ? initials(title) : '⛽'}</div>
+        <div className="chat-avatar">{isAdmin ? initials(title) : <FuelIcon width={20} height={20} />}</div>
         <div className="chat-title">
           <strong>{title}</strong>
           <span>{subtitle}</span>
@@ -133,9 +133,9 @@ export default function ChatThread({ threadId, title, subtitle, phone, onBack })
         {loading && <div className="chat-empty">Loading messages…</div>}
         {!loading && messages.length === 0 && (
           <div className="chat-empty">
-            <div className="chat-avatar big">{isAdmin ? initials(title) : '⛽'}</div>
+            <div className="chat-avatar big">{isAdmin ? initials(title) : <FuelIcon width={34} height={34} />}</div>
             <strong>{title}</strong>
-            <span>{isAdmin ? 'No messages yet. Say hello 👋' : 'Send us a message — our team replies fast.'}</span>
+            <span>{isAdmin ? 'No messages yet. Say hello!' : 'Send us a message — our team replies fast.'}</span>
           </div>
         )}
         {messages.map((m, i) => {

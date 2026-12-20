@@ -57,7 +57,7 @@ export function RealtimeProvider({ children }) {
     channel.on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, async (payload) => {
       const m = payload.new
       if (!m || m.sender_id === me) return
-      let title = '💬 Fuel Up Support'
+      let title = 'Fuel Up Support'
       if (roleRef.current === 'admin') {
         // Admins are notified of every chat message: clients writing in, and other admins replying.
         const ids = [...new Set([m.sender_id, m.thread_id])]
@@ -65,7 +65,7 @@ export function RealtimeProvider({ children }) {
         const byId = Object.fromEntries((data || []).map((p) => [p.id, p]))
         const name = (p) => (p ? `${p.full_name || p.email}${p.role === 'agent' ? ' (Fuel Agent)' : ''}` : 'Someone')
         const sender = byId[m.sender_id]
-        title = sender?.role === 'admin' ? `💬 ${name(sender)} → ${name(byId[m.thread_id])}` : `💬 ${name(sender)}`
+        title = sender?.role === 'admin' ? `${name(sender)} → ${name(byId[m.thread_id])}` : `${name(sender)}`
       }
       alertUser({
         title,
@@ -80,7 +80,7 @@ export function RealtimeProvider({ children }) {
       channel.on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'orders' }, (payload) => {
         const o = payload.new
         alertUser({
-          title: `⛽ New order #${o.order_no}`,
+          title: `New order #${o.order_no}`,
           body: `${o.quantity} × ${o.fuel_type} — tap to assign an agent`,
           url: '/orders?tab=new',
           kind: 'order',
@@ -92,7 +92,7 @@ export function RealtimeProvider({ children }) {
       })
       channel.on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'agent_applications' }, (payload) => {
         alertUser({
-          title: '🧑‍🔧 New fuel agent application',
+          title: 'New fuel agent application',
           body: `${payload.new.full_name} (${payload.new.email})`,
           url: '/admin?tab=applications',
           kind: 'order',
@@ -109,7 +109,7 @@ export function RealtimeProvider({ children }) {
           const old = payload.old || {}
           if (old.agent_id !== me && o.agent_id === me) {
             alertUser({
-              title: `🚚 New delivery #${o.order_no}`,
+              title: `New delivery #${o.order_no}`,
               body: `${o.quantity} × ${o.fuel_type}${o.address ? ` → ${o.address}` : ''}`,
               url: '/agent',
               kind: 'order',
