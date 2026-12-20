@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { CheckIcon, FuelIcon, ChatIcon, CloseIcon } from './Icons'
 
 const LIFETIME = 6000
 
@@ -42,7 +43,7 @@ export default function Toaster() {
             close(t.id)
           }}
         >
-          <span className="toast-icon">{t.quiet ? '✓' : t.kind === 'order' ? '⛽' : '💬'}</span>
+          <span className="toast-icon">{t.quiet ? <CheckIcon width={18} height={18} /> : t.kind === 'order' ? <FuelIcon width={22} height={22} /> : <ChatIcon width={22} height={22} />}</span>
           <div className="toast-text">
             <strong>{t.title}</strong>
             {t.body && <span>{t.body}</span>}
@@ -55,7 +56,7 @@ export default function Toaster() {
               close(t.id)
             }}
           >
-            ×
+            <CloseIcon width={18} height={18} />
           </button>
         </div>
       ))}

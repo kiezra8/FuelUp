@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { supabase, errText } from '../lib/supabase'
 import { DEFAULT_IMAGES, deleteSiteImageRows, refreshSiteImages, uploadSiteImage } from '../lib/siteImages'
 import { Loader } from './RequireAuth'
+import { ArrowLeftIcon, ArrowRightIcon } from './Icons'
 
 const CARDS = [
   { slot: 'order', label: 'Order card', hint: 'Shown on the “Order” card on the home page.' },
@@ -110,8 +111,8 @@ export default function SiteImagesAdmin() {
               <img src={r.image_url} alt={`Carousel photo ${i + 1}`} />
               <span className="img-num">{i + 1}</span>
               <div className="img-actions">
-                <button className="btn small" disabled={i === 0 || !!busy} onClick={() => move(i, -1)} aria-label="Move earlier">←</button>
-                <button className="btn small" disabled={i === carousel.length - 1 || !!busy} onClick={() => move(i, 1)} aria-label="Move later">→</button>
+                <button className="btn small" disabled={i === 0 || !!busy} onClick={() => move(i, -1)} aria-label="Move earlier"><ArrowLeftIcon width={16} height={16} /></button>
+                <button className="btn small" disabled={i === carousel.length - 1 || !!busy} onClick={() => move(i, 1)} aria-label="Move later"><ArrowRightIcon width={16} height={16} /></button>
                 <button className="btn small ghost danger" disabled={!!busy} onClick={() => removeSlide(r)}>
                   {busy === `del-${r.id}` ? '…' : 'Remove'}
                 </button>
@@ -121,7 +122,7 @@ export default function SiteImagesAdmin() {
         </div>
 
         <FilePick
-          label={busy === 'carousel-add' ? 'Uploading…' : '＋ Add photos'}
+          label={busy === 'carousel-add' ? 'Uploading…' : 'Add photos'}
           multiple
           disabled={!!busy}
           onFiles={addSlides}

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { CATEGORY_LABEL, STATUS_LABEL, dateTime, money } from '../lib/format'
+import { PinIcon } from './Icons'
 
 export function StatusPill({ status }) {
   return <span className={`pill status-${status}`}>{STATUS_LABEL[status] || status}</span>
@@ -18,7 +19,7 @@ export default function OrderCard({ order, actions, to }) {
           {Number(order.quantity)} {order.fuel_type === 'gas' ? 'kg' : 'L'} · {order.fuel_type}
         </span>
       </div>
-      {order.address && <div className="order-card-addr">📍 {order.address}</div>}
+      {order.address && <div className="order-card-addr"><PinIcon width={14} height={14} /> {order.address}</div>}
       <div className="order-card-bottom">
         <span className="muted">{dateTime(order.created_at)}</span>
         <strong>{money(order.total)}</strong>

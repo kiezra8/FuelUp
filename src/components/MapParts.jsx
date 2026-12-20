@@ -4,14 +4,23 @@ import { Circle, MapContainer, Marker, Polyline, Popup, TileLayer, useMap, useMa
 
 export const DEFAULT_CENTER = { lat: 0.3476, lng: 32.5825 } // Kampala
 
-function pinHtml(color, emoji) {
-  return `<div class="map-pin" style="--pin:${color}"><span>${emoji}</span></div>`
+const svg = (inner, ink) =>
+  `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`
+const PIN_FUEL = '<path d="M3 22h12"/><path d="M4 9h10"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2 2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/>'
+const PIN_BIKE = '<circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/>'
+const PIN_USER = '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'
+
+function pinHtml(color, inner, ink = '#fff') {
+  return `<div class="map-pin" style="--pin:${color}"><span>${svg(inner, ink)}</span></div>`
 }
 
+const PIN_OPTS = { className: 'pin-wrap', iconSize: [36, 46], iconAnchor: [18, 44], popupAnchor: [0, -40] }
+
 export const icons = {
-  destination: L.divIcon({ className: 'pin-wrap', html: pinHtml('#ff5a00', '⛽'), iconSize: [36, 46], iconAnchor: [18, 44], popupAnchor: [0, -40] }),
-  agent: L.divIcon({ className: 'pin-wrap', html: pinHtml('#1d4ed8', '🏍️'), iconSize: [36, 46], iconAnchor: [18, 44], popupAnchor: [0, -40] }),
-  friend: L.divIcon({ className: 'pin-wrap', html: pinHtml('#ec4899', '🙂'), iconSize: [36, 46], iconAnchor: [18, 44], popupAnchor: [0, -40] }),
+  destination: L.divIcon({ ...PIN_OPTS, html: pinHtml('#ff5a00', PIN_FUEL) }),
+  station: L.divIcon({ ...PIN_OPTS, html: pinHtml('#e9b548', PIN_FUEL, '#1b1d2a') }),
+  agent: L.divIcon({ ...PIN_OPTS, html: pinHtml('#1d4ed8', PIN_BIKE) }),
+  friend: L.divIcon({ ...PIN_OPTS, html: pinHtml('#ec4899', PIN_USER) }),
   me: L.divIcon({ className: 'pin-wrap', html: '<div class="me-dot"><i></i></div>', iconSize: [22, 22], iconAnchor: [11, 11] }),
 }
 

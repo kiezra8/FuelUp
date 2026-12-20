@@ -2,19 +2,21 @@
   --brand: #ff5a00;
   --brand-2: #ff8a00;
   --ink: #1b1d2a;
+  --text: #1b1d2a;
   --muted: #6b7280;
-  --bg: #ffffff;
+  --link: #d94e00;
+  --bg: #fff5ec;
   --card: #ffffff;
   --line: #eceef1;
   --danger: #e11d48;
   --success: #059669;
   --blue: #1d4ed8;
-  --pink-bg: #ffd1e3;
+  --pink-bg: #ffe3ce;
   --nav-h: 64px;
   --safe-b: env(safe-area-inset-bottom, 0px);
   --radius: 18px;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  color: var(--ink);
+  color: var(--text);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
@@ -23,7 +25,7 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; min-height: 100%; }
 body { background: var(--bg); overscroll-behavior-y: none; }
-a { color: var(--brand); }
+a { color: var(--link); }
 img { max-width: 100%; }
 h1, h2, h3 { margin: 0 0 8px; line-height: 1.2; }
 h3 { font-size: 1.02rem; }
@@ -72,7 +74,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .btn.block { width: 100%; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .btn-row.tight { gap: 6px; margin-top: 10px; }
-.link-btn { background: none; border: none; color: var(--brand); cursor: pointer; padding: 4px; font-weight: 600; }
+.link-btn { background: none; border: none; color: var(--link); cursor: pointer; padding: 4px; font-weight: 600; }
 
 .field { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
 .field > span { font-size: 0.85rem; font-weight: 600; color: #444; }
@@ -593,3 +595,67 @@ textarea { resize: vertical; }
 .legal ul, .legal ol { padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
 .danger-zone { border-color: #fbc7d4; }
 .danger-zone h3 { color: var(--danger); }
+
+/* =====================================================================
+   Fuel Up theme — warm cream, ink, orange and gold (from the link-preview card)
+   cream #fff5ec → peach #ffe3ce · ink #1b1d2a · orange #ff5a00 · logo gold #e9b548
+   ===================================================================== */
+:root { --logo-gold: #e9b548; --cream: #fff5ec; --peach: #ffe3ce; --warm-line: #f3dcc8; }
+body { background: linear-gradient(180deg, #fff5ec 0%, #ffecde 55%, #ffe3ce 100%) fixed; color: var(--ink); }
+.app { background: transparent; }
+
+.card, .order-card, .stat, .thread-item { box-shadow: 0 4px 14px rgba(255, 106, 0, 0.07); }
+.bottom-nav { background: rgba(255, 250, 245, 0.97); border-top-color: var(--warm-line); }
+@media (min-width: 900px) { .bottom-nav { border-bottom-color: var(--warm-line); } }
+.qty button { display: flex; align-items: center; justify-content: center; }
+.btn svg, .chip svg { flex-shrink: 0; }
+
+/* banners with real icons */
+.role-banner { display: flex; align-items: center; gap: 8px; color: #f6d56b; border: 1.5px solid var(--gold-line); }
+.role-banner svg:last-child { margin-left: auto; }
+.map-fab { color: var(--brand); }
+
+/* chat: cream and orange instead of pink */
+.chat-page-pink { background: var(--peach); }
+.chat { background: linear-gradient(180deg, #fff3e8 0%, #ffe3ce 100%); }
+.page .chat, .chat-page .chat { border: 1px solid #f5c9a6; }
+.chat-header { border-bottom-color: #f5d3b8; }
+.chat-avatar { background: linear-gradient(135deg, #f6d56b, #ff8a00); color: #fff; box-shadow: 0 0 0 2px var(--logo-gold); }
+.chat-empty { color: #8a4b1f; }
+.chat-day, .seen { color: #a05a2c; }
+.bubble.mine { background: linear-gradient(135deg, #ff8a00, #ff5a00); color: #fff; }
+.chat-input { border-top-color: #f5d3b8; }
+.chat-input textarea { border-color: #f5c9a6; }
+.chat-input button { background: linear-gradient(135deg, #ff8a00, #ff5a00); }
+.thread-item.unread { background: #fff3e6; border-color: #f5c9a6; }
+.thread-item.unread strong { color: #c2410c; }
+
+/* toasts */
+.toast.kind-message { border-left-color: var(--brand-2); }
+.toast-icon { display: flex; color: var(--brand); }
+.toast.quiet .toast-icon { color: var(--success); }
+.toast-close { display: flex; align-items: center; }
+
+/* public info pages */
+.how-icon { flex: 0 0 auto; width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #d94e00; background: #fff1e6; border: 1.5px solid var(--gold-line); }
+
+/* real icons next to text, status dots */
+.with-icon svg { vertical-align: -0.2em; margin-right: 4px; flex-shrink: 0; }
+.ok-icon { color: var(--success); }
+.status-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; flex-shrink: 0; background: #9ca3af; }
+.status-dot.live { background: var(--success); box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.2); }
+.status-dot.recent { background: var(--logo-gold); }
+
+/* nearby fuel stations */
+.search-box { position: relative; display: flex; align-items: center; }
+.search-box > svg { position: absolute; left: 12px; color: #9a8f88; pointer-events: none; }
+.search-box .input { padding-left: 40px; }
+.station-item { cursor: default; }
+.station-icon { flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--ink); background: linear-gradient(135deg, #f6d56b, var(--logo-gold)); }
+.station-item .thread-meta { flex-shrink: 0; }
+.thread-meta b { color: var(--ink); }
+.nearby .chips { margin-top: 0; }
+
+/* map pins and popups */
+.map-pin span { display: flex; }
+.leaflet-popup-content .link-btn { color: #d94e00; padding: 0; }
